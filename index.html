@@ -665,24 +665,6 @@ svg text.m{fill:#93a9ba}
     </ul>
   </section>
 
-  <section id="this-page">
-    <h2>How this page works</h2>
-    <p class="intro">The background is one WebGL fragment shader on a fixed canvas, drawn in five layers from far to near. Each layer moves at its own speed as you scroll: the far ones lag behind the page and the out-of-focus discs pass in front of it. Scrolling fast stretches the small stars into streaks. Switch the layers off and on to see what each one adds.</p>
-    <ul class="chips" id="layers" aria-label="Background layers">
-      <li><button data-layer="0" aria-pressed="true">Nebula gas</button></li>
-      <li><button data-layer="1" aria-pressed="true">Star dust</button></li>
-      <li><button data-layer="2" aria-pressed="true">Sharp stars</button></li>
-      <li><button data-layer="3" aria-pressed="true">Spiky stars</button></li>
-      <li><button data-layer="4" aria-pressed="true">Bokeh discs</button></li>
-    </ul>
-    <ul class="facts">
-      <li>The page is one HTML file with no framework and no build step. The case studies are ordinary text in the page, and the script adds the window, the filters and the diagrams on top.</li>
-      <li>Each case study has its own address, and the Back button closes its window.</li>
-      <li>The canvas draws at no more than 1.5 times the screen's pixel density, and stops redrawing while a case study is open.</li>
-      <li>If your system asks for reduced motion, the background and the diagrams hold still.</li>
-      <li>I built it with AI coding agents, the way I worked through 2026: I set the direction and decide what ships.</li>
-    </ul>
-  </section>
 
   <section id="previous">
     <h2>Previous</h2>
@@ -1061,7 +1043,7 @@ svg text.m{fill:#93a9ba}
   /* ---------- Background shader ---------- */
   var FRAG=[
     '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
-    'uniform vec2 u_res; uniform float u_time,u_scroll,u_sy,u_vel,u_layer[5];',
+    'uniform vec2 u_res; uniform float u_time,u_scroll,u_sy,u_vel,u_layer[5],u_dim;',
     'const float CLUSTER=.9;',   // 0 = evenly spread stars, higher = tighter clumps and emptier gaps
     'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
     'vec2 hash2(vec2 p){return vec2(hash(p),hash(p+17.17));}',
@@ -1139,6 +1121,7 @@ svg text.m{fill:#93a9ba}
     '  col+=bokeh(uv,6./z,.5+.55*z,3.+float(k)*1.7,.14,.22,.34,.2/z)*u_layer[4];}',
     ' col+=vec3(.2,.35,.9)*v*.12*smoothstep(1.2,0.,length(uv));',
     ' col*=smoothstep(1.5,.25,length(uv));',
+    ' col*=u_dim;',
     ' gl_FragColor=vec4(col,1.);}'
   ].join('\n');
 
@@ -1154,7 +1137,7 @@ svg text.m{fill:#93a9ba}
     gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FRAG));
     gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);
     if(!gl.getProgramParameter(p,gl.LINK_STATUS))fail(gl.getProgramInfoLog(p));
-    else{prog=p;['u_res','u_time','u_scroll','u_sy','u_vel','u_layer'].forEach(function(n){U[n]=gl.getUniformLocation(p,n);});
+    else{prog=p;['u_res','u_time','u_scroll','u_sy','u_vel','u_layer','u_dim'].forEach(function(n){U[n]=gl.getUniformLocation(p,n);});
       gl.useProgram(p);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);}
   }
 
@@ -1163,10 +1146,9 @@ svg text.m{fill:#93a9ba}
   function resize(){canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);if(gl)gl.viewport(0,0,canvas.width,canvas.height);dirty=true;}
   addEventListener('resize',resize);resize();
 
-  /* Background layers, switched from "How this page works". */
-  var layers=[1,1,1,1,1];
-  $$('[data-layer]').forEach(function(b){b.addEventListener('click',function(){
-    var i=+b.dataset.layer; layers[i]=layers[i]?0:1; b.setAttribute('aria-pressed',String(!!layers[i])); dirty=true;});});
+  /* Background: Dim dust & bokeh only — nebula gas, star dust and soft discs, dimmed and slowed. */
+  var layers=[1,1,0,0,1];
+  var styleRate=.5, styleDim=.5;
 
   /* Filters: the hero buttons and the skill chips both pick which case studies stand out. One is active at a time. */
   var GROUPS={AWS:['Athena','Glue','ECS Fargate','Lambda','DMS','Step Functions','IAM','Firehose'],SQL:['SQLMesh','Athena','Postgres']};   // umbrella skills, matched through what a case study was built with
@@ -1209,11 +1191,12 @@ svg text.m{fill:#93a9ba}
       dirty=false;
       var max=root.scrollHeight-innerHeight;
       gl.uniform2f(U.u_res,canvas.width,canvas.height);
-      gl.uniform1f(U.u_time,reduce?0:(now-start)/1000);
+      gl.uniform1f(U.u_time,reduce?0:(now-start)/1000*styleRate);
       gl.uniform1f(U.u_scroll,max>0?scrollY/max:0);
       gl.uniform1f(U.u_sy,q.get('sy')?parseFloat(q.get('sy')):scrollY/innerHeight);
       gl.uniform1f(U.u_vel,vel);
       gl.uniform1fv(U.u_layer,layers);
+      gl.uniform1f(U.u_dim,styleDim);
       gl.drawArrays(gl.TRIANGLES,0,3);
     }
     requestAnimationFrame(frame);
