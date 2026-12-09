@@ -146,15 +146,13 @@ svg text.m{fill:#93a9ba}
     <h1>Patrick Reece</h1>
     <p class="lede" id="lede">I spent most of seven years on Frameplay's ad SDKs for Unity and native C++, and was the only SDK engineer from December 2024. In 2026 I took an inherited analytics platform to production on AWS.</p>
     <p class="actions">
-      <a class="btn primary" data-cv-link href="https://patrickreece.co.uk/cv/patrick-reece-frameplay-cv.pdf">Download full CV (PDF)</a>
+      <a class="btn primary" data-cv-link href="https://patrickreece.co.uk/cv/cv-data-platform.pdf">Download data platform CV (PDF)</a>
       <a class="btn" href="#contact">Contact</a>
     </p>
     <!-- Each button carries the opening line and the CV for that kind of role. The choice is kept in the address as ?for=data, so a link can open on one view. -->
     <div class="lens" role="group" aria-label="Show work for">
       <span>I'm hiring for</span>
-      <button data-lens-btn="all" aria-pressed="true" data-cv="patrick-reece-frameplay-cv" data-cv-label="full CV"
-        data-lede="I spent most of seven years on Frameplay's ad SDKs for Unity and native C++, and was the only SDK engineer from December 2024. In 2026 I took an inherited analytics platform to production on AWS.">Everything</button>
-      <button data-lens-btn="data" aria-pressed="false" data-cv="cv-data-platform" data-cv-label="data platform CV"
+      <button data-lens-btn="data" aria-pressed="true" data-cv="cv-data-platform" data-cv-label="data platform CV"
         data-lede="In 2026 I was the primary engineer on Frameplay's AWS analytics platform: SQLMesh, Athena, Iceberg and Terraform. I took it to production, then fixed finance data, alerting and deploy safety around it.">Data</button>
       <button data-lens-btn="infra" aria-pressed="false" data-cv="cv-platform-infrastructure" data-cv-label="infrastructure CV"
         data-lede="Builds, CI and releases: first for Frameplay's C++ and Unity ad SDKs on Android, iOS, desktop and WebGL, then the deploy pipeline that took its AWS analytics platform to production in 2026.">Infrastructure</button>
@@ -166,7 +164,7 @@ svg text.m{fill:#93a9ba}
   <section id="live-strip-container" data-sign-get="/live-strip"></section>
 
   <!-- One highlight under the opening per "I'm hiring for" view. data-for lists the views a section shows in, and the script hides the rest. -->
-  <section id="demo" data-for="all sdk">
+  <section id="demo" data-for="sdk" hidden>
     <h2>Can the player see the ad?</h2>
     <p class="intro">An in-game ad only counts if the player could see it. Frameplay's Unity plugin used to answer that with up to 120 CPU rays per ad, and a ray can only hit a physics collider. I replaced the rays with up to 1,024 GPU samples of the pixels as drawn. Move the object across either ad and compare both estimates with the ground truth.</p>
     <figure class="diagram sampling">
@@ -177,7 +175,7 @@ svg text.m{fill:#93a9ba}
     <a class="more" href="#viewability">Read the case study →</a>
   </section>
 
-  <section data-for="data" hidden>
+  <section data-for="data">
     <h2>Does a green tick mean the numbers are right?</h2>
     <p class="intro">A job could finish with a success status and still have produced no data, stale data or wrong data. I designed checks for jobs that succeed without producing data: empty sources, stale outputs, late reports and missing exchange rates. Seven run on a schedule in production.</p>
     <figure class="diagram" data-diagram="status"><figcaption>An illustration. Five runs report success. Where a report never arrived nothing ran, so there is no status at all, which looks the same as no problem. The checks compare each status with what the run produced, and a run that could not be checked is not counted as healthy.</figcaption></figure>
@@ -681,7 +679,7 @@ svg text.m{fill:#93a9ba}
   <footer id="contact">
     <h2>Contact</h2>
     <p><a href="mailto:reecpj@gmail.com">reecpj@gmail.com</a> · Worcester, UK · remote</p>
-    <p><a data-cv-link href="https://patrickreece.co.uk/cv/patrick-reece-frameplay-cv.pdf">Download full CV (PDF)</a> · Source for this site <a href="https://github.com/patrickreece2/patrickreece-site">github.com/patrickreece2/patrickreece-site</a></p>
+    <p><a data-cv-link href="https://patrickreece.co.uk/cv/cv-data-platform.pdf">Download data platform CV (PDF)</a> · Source for this site <a href="https://github.com/patrickreece2/patrickreece-site">github.com/patrickreece2/patrickreece-site</a></p>
   </footer>
 </main>
 
@@ -1158,16 +1156,16 @@ svg text.m{fill:#93a9ba}
   function uses(id,skill){return (GROUPS[skill]||[skill]).some(function(s){return STACK[id].indexOf(s)>=0;});}
   $$('#skills li').forEach(function(li){var s=li.textContent;   // a skill with no case study stays a plain chip
     if(cards.some(function(c){return uses(caseOf(c),s);}))li.innerHTML='<button data-skill="'+s+'" aria-pressed="false">'+s+'</button>';});
-  var all=$('[data-lens-btn="all"]'), clear=$('#clear'), filters=$$('[data-lens-btn],[data-skill]');
+  var defaultView=$('[data-lens-btn="data"]'), clear=$('#clear'), filters=$$('[data-lens-btn],[data-skill]');
   function setFilter(b){
-    if(b===clear||b.getAttribute('aria-pressed')==='true')b=all;   // pressing the active filter again clears it
-    var lens=b.dataset.lensBtn, skill=b.dataset.skill, on=b!==all, view=lens?b:all;
+    if(b===clear||b.getAttribute('aria-pressed')==='true')b=defaultView;   // pressing the active filter again clears it
+    var lens=b.dataset.lensBtn, skill=b.dataset.skill, on=b!==defaultView, view=lens?b:defaultView;
     grid.classList.toggle('filtered',on);
     cards.forEach(function(el){el.classList.toggle('hit',skill?uses(caseOf(el),skill):el.dataset.lens.split(' ').indexOf(lens)>=0);});
     filters.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
     clear.hidden=!on;clear.textContent=b.textContent+' ✕';clear.setAttribute('aria-label','Clear filter: '+b.textContent);
     $$('[data-for]').forEach(function(s){   // the highlight under the opening follows the kind of role too; a skill filter keeps the general one
-      s.hidden=s.dataset.for.split(' ').indexOf(lens||'all')<0; if(reduce&&!s.hidden)hold(s);});
+      s.hidden=s.dataset.for.split(' ').indexOf(lens||'data')<0; if(reduce&&!s.hidden)hold(s);});
     $('#lede').textContent=view.dataset.lede;   // the opening line and the CV follow the kind of role
     $$('[data-cv-link]').forEach(function(a){a.href='https://patrickreece.co.uk/cv/'+view.dataset.cv+'.pdf';a.textContent='Download '+view.dataset.cvLabel+' (PDF)';});
     try{var u=new URL(location.href);if(lens&&on)u.searchParams.set('for',lens);else u.searchParams.delete('for');history.replaceState(history.state,'',u);}catch(e){}
@@ -1177,7 +1175,7 @@ svg text.m{fill:#93a9ba}
   clear.addEventListener('click',function(){setFilter(clear);});
 
   var q=new URLSearchParams(location.search);   // ?for=data picks a view, ?case=id opens a window and ?y=1.5 scrolls 1.5 screens down (the last two are for checking renders)
-  var first=q.get('for')&&$('[data-lens-btn="'+q.get('for')+'"]'); if(first&&first!==all)setFilter(first);
+  var first=q.get('for')&&$('[data-lens-btn="'+q.get('for')+'"]'); setFilter(first||defaultView);
   if(q.get('y'))scrollTo(0,parseFloat(q.get('y'))*innerHeight);
   if(!openCase(q.get('case')))sync();
 
