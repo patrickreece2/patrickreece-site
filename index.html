@@ -17,8 +17,11 @@
 html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:active{color:var(--warm);opacity:.85}
 a:hover{color:var(--warm)}
 :focus-visible{outline:2px solid var(--warm);outline-offset:4px}
+.skip-link{position:absolute;top:-10000px;left:0;background:var(--accent);color:var(--paper);padding:8px 14px;font:600 13px var(--sans);z-index:10000}
+.skip-link:focus{top:0;left:0}
 .site-header{max-width:1240px;margin:auto;padding:22px clamp(22px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .wordmark{font:600 17px/1 var(--serif);letter-spacing:-.03em;color:var(--ink);text-decoration:none}
 .site-nav{display:flex;gap:26px;align-items:center;font-size:13px;color:var(--muted)}
@@ -93,6 +96,7 @@ h2{font:normal clamp(32px,4.5vw,52px)/1.08 var(--serif);letter-spacing:-.045em;m
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
 <header class="site-header">
   <a class="wordmark" href="#top">Patrick Reece</a>
   <nav class="site-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
