@@ -153,7 +153,7 @@ svg text.m{fill:#93a9ba}
     <div class="lens" role="group" aria-label="Show work for">
       <span>I'm hiring for</span>
       <button data-lens-btn="data" aria-pressed="true" data-cv="cv-data-platform" data-cv-label="data platform CV"
-        data-lede="In 2026 I was the primary engineer on Frameplay's AWS analytics platform: SQLMesh, Athena, Iceberg and Terraform. I took it to production, then fixed finance data, alerting and deploy safety around it.">Data</button>
+        data-lede="I owned Frameplay's data end to end, taking over a part-built analytics platform from a departed predecessor and shipping it to production on AWS (SQLMesh, Athena, Iceberg, Terraform). I fixed finance data, alerting and deploy safety, and the business built Tableau dashboards on a trusted Bronze/Silver/Gold foundation.">Data</button>
       <button data-lens-btn="infra" aria-pressed="false" data-cv="cv-platform-infrastructure" data-cv-label="infrastructure CV"
         data-lede="Builds, CI and releases: first for Frameplay's C++ and Unity ad SDKs on Android, iOS, desktop and WebGL, then the deploy pipeline that took its AWS analytics platform to production in 2026.">Infrastructure</button>
       <button data-lens-btn="sdk" aria-pressed="false" data-cv="cv-sdk-native" data-cv-label="SDK CV"
@@ -283,6 +283,7 @@ svg text.m{fill:#93a9ba}
         <li>Retries alone were not the fix. A retry turns the status green without removing the fault.</li>
         <li>Each changed load is written to a new folder, and readers are moved to it in one step. I dropped three earlier designs, each for a specific flaw. One let storage delete any copy that had not been refreshed recently, including the copy in use: if the publisher had stopped for long enough, every table would have emptied, and queries would still have reported success.</li>
         <li>Moving the tables to a different table format, Iceberg, is probably the right long-term answer. I kept it as a separate decision.</li>
+        <li>I switched the state store from DuckDB to PostgreSQL so multiple writes could run at once, and made plans refuse bad values before any CI time or data was wasted.</li>
       </ul>
       <h3>What I did</h3>
       <p><strong>Know what exists</strong></p>
@@ -306,7 +307,7 @@ svg text.m{fill:#93a9ba}
       <figure class="diagram" data-diagram="estate"><figcaption>An illustration, not the real catalogue. It traces what feeds each dataset and what reads it. About 500 of its 713 facts were measured directly from saved observations.</figcaption></figure>
       <figure class="diagram" data-diagram="publish"><figcaption>How a table is published. A full copy is written and verified beside the old one, then readers are switched to it in one step.</figcaption></figure>
       <h3>Result</h3>
-      <p>65 tickets were complete by November 2026. In the three days after the publisher went live, none of 36,630 queries hit the old read errors. Since late October it has run over 2,700 cycles and 10,700 table swaps in production with no failed swap.</p>
+      <p>65 tickets were complete by November 2026. In the three days after the publisher went live, none of 36,630 queries hit the old read errors. Since late October it has run over 2,700 cycles and 10,700 table swaps in production with no failed swap. Ad operations built Tableau dashboards on a trusted Bronze/Silver/Gold foundation, billing data jobs are in one place, and unwanted messages are no longer sent.</p>
       <h3>Built with</h3>
       <ul class="chips stack"><li>Athena</li><li>Glue</li><li>Iceberg</li><li>Lambda</li><li>DMS</li><li>Step Functions</li><li>Go</li><li>Python</li><li>Datadog</li></ul>
     </article>
