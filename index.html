@@ -3,702 +3,649 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Patrick Reece · Software engineer</title>
-<meta name="description" content="Software engineer with seven years at Frameplay: ad SDKs for Unity and native C++, then an AWS analytics platform taken to production. Case studies with diagrams.">
-<!-- Link preview. The real site needs the full address of the image here, once the domain is known. -->
+<title>Patrick Reece — Software engineer</title>
+<meta name="description" content="Software engineer working across native systems, game technology, infrastructure and data platforms. Selected engineering work and case studies.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Patrick Reece · Software engineer">
-<meta property="og:description" content="Seven years at Frameplay: ad SDKs for Unity and native C++, then an AWS analytics platform taken to production. Case studies with diagrams.">
+<meta property="og:title" content="Patrick Reece — Software engineer">
+<meta property="og:description" content="Engineering work across native systems, game technology, infrastructure and data platforms.">
 <meta property="og:image" content="https://patrickreece.co.uk/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.className='js';</script>
-<link rel="stylesheet" href="/fonts/fonts.css">
+<meta name="theme-color" content="#f4f1e9">
 <style>
-:root{
-  --bg:#05060a; --text:#eaf6ff; --muted:#93a9ba; --soft:#c9d2e3; --accent:#5ee6ff; --accent2:#ffd84a; --good:#7fe3a8; --bad:#ff7a8a;
-  --card:rgba(4,14,22,.72); --line:rgba(94,230,255,.3); --radius:0;
-  --sans:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;   /* body text */
-  --label:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;   /* headings, labels and figures */
-}
+:root{--paper:#f4f1e9;--paper-2:#ebe7dc;--ink:#202722;--muted:#68716a;--line:#d6d1c5;--accent:#315e4b;--accent-dark:#244535;--warm:#b65b3c;--dark:#17231e;--dark-muted:#a9b8ad;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--measure:68ch}
 *{box-sizing:border-box}
-html{background:var(--bg)}
-html:has(dialog[open]){overflow:hidden}
-body{margin:0;color:var(--text);font:16px/1.55 var(--sans);overflow-x:hidden}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-main{position:relative;z-index:1}
-h1,h2,h3{font-family:var(--label);text-transform:uppercase;letter-spacing:.01em}
-.kicker,.lens span,.tag,.fig small,.open,.chips li,.chips button,#clear,.btn,.more,footer,.win-bar,.case h3{font:600 13.5px var(--label);letter-spacing:.1em;text-transform:uppercase}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:var(--accent)}
-:is(button,a):focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
-
-main{max-width:1080px;margin:0 auto;padding:0 16px}
-.hero{padding:max(72px,20vh) 0 24px}
-.kicker{color:var(--accent);margin:0 0 16px}
-h1{font-size:clamp(40px,8.4vw,108px);font-weight:700;line-height:.98;margin:0 0 20px;text-shadow:0 0 30px rgba(94,230,255,.5)}
-.lede{font-size:clamp(18px,2.1vw,23px);max-width:46ch;margin:0 0 28px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px}
-.btn{display:inline-block;padding:11px 18px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}
-.btn.primary{background:var(--accent2);border-color:var(--accent2);color:#05060a}
-.btn:hover{border-color:var(--accent)}
-.lens{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.lens span{color:var(--muted);margin-right:4px}
-.lens button{background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:var(--radius)}
-.lens button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
-
-section{padding:64px 0}
-h2{font-size:clamp(26px,4vw,40px);font-weight:600;margin:0 0 24px}
-.intro{max-width:64ch;color:var(--soft);margin:0 0 20px}
-.more{display:inline-block;margin-top:16px;text-decoration:none}
-.todo{color:var(--accent2);border:1px dashed var(--accent2);padding:1px 6px}   /* a detail that still has to be filled in */
-.card{position:relative;background:var(--card);border:1px solid rgba(94,230,255,.16);color:inherit;text-decoration:none}
-/* Corner brackets on the cards and the case study window */
-.card::before,.card::after,dialog::before,dialog::after{content:"";position:absolute;width:16px;height:16px;border:solid var(--accent);pointer-events:none}
-.card::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
-.card::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
-dialog::before{top:0;left:0;border-width:2px 0 0 2px}
-dialog::after{right:0;bottom:0;border-width:0 2px 2px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;text-align:left;padding:24px;transition:opacity .25s,transform .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.tag{color:var(--accent2)}
-.card h3{font-size:20px;font-weight:600;line-height:1.22;margin:10px 0 8px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.fig{display:block;margin-top:auto;padding-top:18px;font:700 30px var(--label);color:var(--accent)}
-.fig small{display:block;color:var(--muted);margin-top:2px}
-.open{margin-top:14px;color:var(--text)}
-.filtered .card{opacity:.22}
-.filtered .card.hit{opacity:1;order:-1}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
-.chips li,.chips button,#clear{padding:6px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
-.chips li:has(button){padding:0;border:0;background:none}
-.chips button:hover{border-color:var(--accent)}
-.chips button[aria-pressed="true"],#clear{border-color:var(--accent);color:var(--accent)}
-#clear{vertical-align:middle;margin-left:10px}
-.facts{max-width:70ch;color:var(--soft);padding-left:20px;margin:24px 0 0}
-.facts li{margin-bottom:8px}
-footer{padding:64px 0 120px;color:var(--muted)}
-footer p{margin:0 0 12px}
-#err{position:fixed;bottom:0;left:0;right:0;margin:0;padding:12px;background:#5a0b0b;color:#fff;font:12px var(--label);white-space:pre-wrap;z-index:9;display:none}
-
-#live-strip-container{padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-#live-strip{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted)}
-.strip-meta{font:600 13px var(--label);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
-.strip-highlight a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
-.strip-highlight a:hover{border-color:var(--accent)}
-
-/* Case studies. They are part of the page. With scripting on they are hidden and shown one at a time in the window. */
-.js #studies{display:none}
-.case{padding:56px 0;border-top:1px dashed var(--line)}
-.case .tag{margin:0}
-.case h2{font-size:clamp(28px,4.4vw,44px);font-weight:600;line-height:1.08;margin:8px 0 14px}
-.case .stand{font-size:19px;color:var(--text);max-width:60ch;margin:0 0 8px}
-.case h3{color:var(--accent);margin:34px 0 10px}
-.case p{max-width:68ch;margin:0 0 12px;color:var(--soft)}
-.case .did{margin:0;padding-left:20px;max-width:70ch;color:var(--soft)}
-.case .did li{margin-bottom:8px}
-.case :is(.did,.diagram) + :is(p,.did){margin-top:14px}
-
-/* Case study window */
-dialog{width:min(940px,calc(100vw - 24px));max-height:calc(100vh - 48px);padding:0;border:1px dashed rgba(94,230,255,.5);border-radius:var(--radius);
-  background:rgba(4,12,20,.95);color:var(--text);overflow:hidden;box-shadow:0 30px 120px rgba(0,0,0,.7),0 0 80px rgba(94,230,255,.12)}
-dialog[open]{display:flex;flex-direction:column;animation:winIn .3s cubic-bezier(.2,.9,.3,1.15)}
-dialog::backdrop{background:rgba(3,4,12,.55)}
-#gl,main{transition:filter .25s}
-html:has(dialog[open]) :is(#gl,main){filter:blur(6px)}
-html:has(dialog[open]) main *{animation-play-state:paused}
-@keyframes winIn{from{opacity:0;transform:translateY(28px) scale(.96)}}
-.win-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px dashed var(--line);color:var(--muted)}
-.win-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.win-bar button{background:transparent;border:1px dashed var(--line);border-radius:var(--radius);padding:5px 12px}
-.win-body{overflow:auto;overscroll-behavior:contain;padding:32px clamp(16px,4vw,44px) 44px}
-.win-body .case{padding:0;border:0;scroll-margin-top:44px}
-.diagram{margin:8px 0 0;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(3,5,14,.7)}
-.diagram + .diagram{margin-top:14px}
-.diagram canvas,.diagram svg{display:block;width:100%;height:auto;touch-action:none}
-.diagram figcaption{font:13px var(--label);color:var(--muted);margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
-.stats div{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;font:12px var(--label);color:var(--muted)}
-.stats b{display:block;font:600 22px var(--label);color:var(--text);font-variant-numeric:tabular-nums}
-svg text{font:12px var(--label);fill:#c9d2e3}
-svg text.m{fill:#93a9ba}
-.diagram .box{fill:rgba(94,230,255,.08);stroke:rgba(255,255,255,.3)}
-.pub .fill{transform-box:fill-box;transform-origin:left;animation:pFill 10s linear infinite}
-.pub .v2{animation:pV2 10s linear infinite}.pub .copy{animation:pCopy 10s linear infinite}
-.pub .p1{animation:pOld 10s linear infinite}.pub .p2,.pub .flip{animation:pNew 10s linear infinite}
-.pub .v1{animation:pRetire 10s linear infinite}.pub .retire{animation:pNew 10s linear infinite}
-@keyframes pFill{0%{transform:scaleX(0)}40%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-@keyframes pV2{0%,40%{opacity:.12}52%,100%{opacity:1}}
-@keyframes pCopy{0%,38%{opacity:0}42%,52%{opacity:1}57%,100%{opacity:0}}
-@keyframes pOld{0%,57%{opacity:1}58%,100%{opacity:0}}
-@keyframes pNew{0%,57%{opacity:0}58%,100%{opacity:1}}
-@keyframes pRetire{0%,60%{opacity:1}70%,100%{opacity:.3}}
-
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--warm)}
+:focus-visible{outline:2px solid var(--warm);outline-offset:4px}
+.site-header{max-width:1240px;margin:auto;padding:22px clamp(22px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.wordmark{font:600 17px/1 var(--serif);letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.site-nav{display:flex;gap:26px;align-items:center;font-size:13px;color:var(--muted)}
+.site-nav a{color:inherit;text-decoration:none}.site-nav a:hover{color:var(--accent)}
+main{max-width:1240px;margin:auto;padding:0 clamp(22px,5vw,72px)}
+.hero{padding:clamp(76px,12vw,156px) 0 84px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.55fr);gap:clamp(36px,8vw,120px);align-items:end}
+.eyebrow{margin:0 0 16px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font:normal clamp(54px,8vw,104px)/.98 var(--serif);letter-spacing:-.065em;margin:0 0 30px;max-width:9ch}
+.hero-lede{font-size:clamp(18px,2vw,22px);line-height:1.55;max-width:57ch;margin:0;color:#39443d}
+.hero-side{border-left:1px solid var(--line);padding:5px 0 5px 24px;color:var(--muted);font-size:14px}
+.hero-side p{margin:0 0 17px}.hero-side strong{display:block;color:var(--ink);font-size:13px;font-weight:650;margin-bottom:3px}
+.hero-actions{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:13px;font-weight:650}
+.hero-actions a{text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:4px}
+.section{padding:78px 0;border-top:1px solid var(--line)}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:34px}
+.section-heading .eyebrow{margin:0;min-width:140px}
+h2{font:normal clamp(32px,4.5vw,52px)/1.08 var(--serif);letter-spacing:-.045em;margin:0}
+.section-note{max-width:42ch;color:var(--muted);font-size:14px;margin:0}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.project-card{min-height:270px;display:flex;flex-direction:column;padding:26px 0 30px;border-top:1px solid var(--line);color:inherit;text-decoration:none;transition:color .18s}
+.project-card:hover{color:var(--accent)}
+.project-card .eyebrow{margin-bottom:11px;color:var(--muted)}
+.project-card h3{font:normal clamp(24px,2.7vw,33px)/1.12 var(--serif);letter-spacing:-.035em;margin:0 0 12px;max-width:19ch;color:var(--ink)}
+.project-card p{font-size:14px;color:var(--muted);max-width:52ch;margin:0 0 22px}
+.metric{display:flex;align-items:baseline;gap:12px;margin-top:auto;padding-top:10px}
+.metric strong{font:normal 29px/1 var(--serif);letter-spacing:-.04em;color:var(--accent)}
+.metric span{font-size:12px;line-height:1.4;color:var(--muted);max-width:28ch}
+.card-link{font-size:12px;font-weight:650;margin-top:19px;color:var(--accent)}
+.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 26px}
+.archive-grid .project-card{min-height:245px}
+.case-index{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 42px;font-size:12px}
+.case-index a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+.case-index a:hover{color:var(--accent);border-color:var(--accent)}
+.case-study{padding:58px 0 66px;border-top:1px solid var(--line);scroll-margin-top:34px}
+.case-study:first-child{border-top:0}
+.case-study>.tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 13px}
+.case-study>h2{font-size:clamp(34px,5vw,58px);max-width:17ch;margin:0 0 18px}
+.case-intro{font:normal clamp(19px,2.1vw,23px)/1.5 var(--serif);max-width:58ch;color:#47534a;margin:0 0 38px}
+.case-study h3{font:700 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:36px 0 12px}
+.case-study p:not(.tag):not(.case-intro){max-width:var(--measure);color:#465149;margin-bottom:14px}
+.case-study ul,.case-study ol{max-width:var(--measure);padding-left:22px;color:#465149}
+.case-study li{padding-left:4px;margin:0 0 9px}
+.case-study strong{color:var(--ink)}
+.diagram{margin:20px 0 26px;padding:clamp(12px,2.5vw,24px);background:var(--dark);border:1px solid #293b31;border-radius:3px;overflow:hidden}
+.diagram svg{display:block;width:100%;height:auto;min-width:540px}
+.diagram figcaption{font-size:12px;line-height:1.55;color:var(--dark-muted);margin-top:13px;max-width:75ch}
+.diagram svg text{font:12px var(--sans);fill:#d9e3da}
+.diagram svg text.m{fill:#a9b8ad}
+.tech-list{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0!important;margin:12px 0 0}
+.tech-list li{margin:0;padding:5px 9px;border:1px solid var(--line);font-size:11px;color:var(--muted);border-radius:2px}
+.skills-section .section-heading{margin-bottom:28px}
+.skill-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.skill-groups>div{border-top:1px solid var(--line);padding-top:14px}
+.skill-groups h3{font-size:12px;margin:0 0 9px}
+.skill-groups p{font-size:13px;color:var(--muted);margin:0}
+.previous-section{display:grid;grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr);gap:50px}
+.previous-section .section-heading{display:block;margin:0}
+.previous-section .section-heading .eyebrow{margin-bottom:14px}
+.previous-section h2{font-size:clamp(30px,4vw,44px)}
+.previous-copy p{max-width:65ch;color:#465149}
+.previous-copy ul{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0;font-size:12px;color:var(--muted)}
+.previous-copy ul.facts{display:block;list-style:disc;padding-left:20px;font-size:13px}
+.site-footer{margin-top:10px;padding:54px 0 70px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}
+.site-footer h2{font-size:clamp(34px,5vw,56px);margin:0 0 10px}
+.site-footer p{font-size:14px;color:var(--muted);margin:0 0 8px}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:flex-end;font-size:12px}
+.footer-links a{color:var(--accent)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:32px;padding-top:78px}.hero-side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 24px}.hero-side p{margin:0}.section-heading{display:block}.section-heading .eyebrow{margin-bottom:12px}.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.previous-section{grid-template-columns:1fr;gap:24px}}
+@media(max-width:540px){.site-header{padding:18px 22px}.site-nav{gap:14px;font-size:12px}.project-grid,.archive-grid{grid-template-columns:1fr}.project-card,.archive-grid .project-card{min-height:0;padding:23px 0 26px}.skill-groups{grid-template-columns:1fr 1fr;gap:22px 16px}.site-footer{grid-template-columns:1fr}.footer-links{justify-content:flex-start}.diagram{overflow-x:auto}h1{font-size:clamp(54px,16vw,82px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
-
-<main>
-  <header class="hero">
-    <p class="kicker">Software engineer · seven years at Frameplay, an in-game advertising company</p>
-    <h1>Patrick Reece</h1>
-    <p class="lede" id="lede">I spent most of seven years on Frameplay's ad SDKs for Unity and native C++, and was the only SDK engineer from December 2024. In 2026 I took an inherited analytics platform to production on AWS.</p>
-    <p class="actions">
-      <a class="btn primary" data-cv-link href="https://patrickreece.co.uk/cv/cv-data-platform.pdf">Download data platform CV (PDF)</a>
-      <a class="btn" href="#contact">Contact</a>
-    </p>
-    <!-- Each button carries the opening line and the CV for that kind of role. The choice is kept in the address as ?for=data, so a link can open on one view. -->
-    <div class="lens" role="group" aria-label="Show work for">
-      <span>I'm hiring for</span>
-      <button data-lens-btn="data" aria-pressed="true" data-cv="cv-data-platform" data-cv-label="data platform CV"
-        data-lede="I owned Frameplay's data end to end, taking over a part-built analytics platform from a departed predecessor and shipping it to production on AWS (SQLMesh, Athena, Iceberg, Terraform). I fixed finance data, alerting and deploy safety, and the business built Tableau dashboards on a trusted Bronze/Silver/Gold foundation.">Data</button>
-      <button data-lens-btn="infra" aria-pressed="false" data-cv="cv-platform-infrastructure" data-cv-label="infrastructure CV"
-        data-lede="Builds, CI and releases: first for Frameplay's C++ and Unity ad SDKs on Android, iOS, desktop and WebGL, then the deploy pipeline that took its AWS analytics platform to production in 2026.">Infrastructure</button>
-      <button data-lens-btn="sdk" aria-pressed="false" data-cv="cv-sdk-native" data-cv-label="SDK CV"
-        data-lede="I worked on Frameplay's Unity and native C++ ad SDKs, which served 70 billion in-game ad requests in 2022, their peak year. I built GPU viewability measurement and the cross-platform build, managed junior engineers on the SDK team, and was the only SDK engineer from December 2024.">SDK</button>
+<header class="site-header">
+  <a class="wordmark" href="#top">Patrick Reece</a>
+  <nav class="site-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="intro-title">
+    <div>
+      <p class="eyebrow">Software engineer · Worcester, UK</p>
+      <h1 id="intro-title">I build systems that have to work together.</h1>
+      <p class="hero-lede">I work across the parts of software that have to fit together: native code, build and release systems, data platforms and the services around them. Most recently, I took over an unfinished analytics platform and brought it into production. Before that, I spent seven years building game-ad SDKs at Frameplay and four years making tools and graphics technology at EA Criterion.</p>
+      <div class="hero-actions"><a href="#work">Explore selected work ↓</a><a href="mailto:reecpj@gmail.com">Get in touch ↗</a></div>
     </div>
-  </header>
-
-  <section id="live-strip-container" data-sign-get="/live-strip"></section>
-
-  <!-- One highlight under the opening per "I'm hiring for" view. data-for lists the views a section shows in, and the script hides the rest. -->
-  <section id="demo" data-for="sdk" hidden>
-    <h2>Can the player see the ad?</h2>
-    <p class="intro">An in-game ad only counts if the player could see it. Frameplay's Unity plugin used to answer that with up to 120 CPU rays per ad, and a ray can only hit a physics collider. I replaced the rays with up to 1,024 GPU samples of the pixels as drawn. Move the object across either ad and compare both estimates with the ground truth.</p>
-    <figure class="diagram sampling">
-      <canvas width="720" height="310" role="img" aria-label="The same ad twice, partly covered by a star-shaped object. On the left, rays test a circular collider around the object. On the right, GPU samples test the star as drawn."></canvas>
-      <div class="stats"><div>Ground truth<b data-s="0">-</b>what the player sees</div><div>GPU sampling<b data-s="1">-</b><span data-d="1">1,024 samples</span></div><div>Raycasts<b data-s="2">-</b><span data-d="2">120 rays</span></div></div>
-      <figcaption>An illustration of the idea, not the SDK's code. Move your pointer over either ad to place the object.</figcaption>
-    </figure>
-    <a class="more" href="#viewability">Read the case study →</a>
+    <aside class="hero-side" aria-label="Background">
+      <p><strong>Recent work</strong>Data platforms and infrastructure</p>
+      <p><strong>Earlier work</strong>Native C++, Unity and Unreal</p>
+      <p><strong>Before software</strong>Tools and graphics at EA Criterion</p>
+      <p><strong>Education</strong>First-class BA, Bournemouth University</p>
+    </aside>
   </section>
 
-  <section data-for="data">
-    <h2>Does a green tick mean the numbers are right?</h2>
-    <p class="intro">A job could finish with a success status and still have produced no data, stale data or wrong data. I designed checks for jobs that succeed without producing data: empty sources, stale outputs, late reports and missing exchange rates. Seven run on a schedule in production.</p>
-    <figure class="diagram" data-diagram="status"><figcaption>An illustration. Five runs report success. Where a report never arrived nothing ran, so there is no status at all, which looks the same as no problem. The checks compare each status with what the run produced, and a run that could not be checked is not counted as healthy.</figcaption></figure>
-    <a class="more" href="#numbers">Read the case study →</a>
+  <section class="section" id="work">
+    <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2>Problems worth solving</h2></div><p class="section-note">A few projects that show how I approach engineering: understand the failure, make the trade-offs explicit, then build something that holds up in production.</p></div>
+    <div class="project-grid"><a class="project-card featured" href="#platform">
+      <span class="eyebrow">Data platform · 2026</span>
+      <h3>An unfinished analytics platform, in production</h3>
+      <p>I took over a part-built AWS analytics platform and brought it through separate development, test and production environments.</p>
+      <div class="metric"><strong>~1.1bn</strong><span>rows added daily by the largest inherited model</span></div>
+      <span class="card-link">Read the case study <span aria-hidden="true">↗</span></span>
+    </a>
+<a class="project-card featured" href="#native">
+      <span class="eyebrow">Native SDK · 2023–2026</span>
+      <h3>A native SDK across five platforms</h3>
+      <p>I owned the C++ core behind Frameplay’s Unity and Unreal plugins, including the cross-platform build and release pipeline.</p>
+      <div class="metric"><strong>13</strong><span>build targets across five operating systems</span></div>
+      <span class="card-link">Read the case study <span aria-hidden="true">↗</span></span>
+    </a>
+<a class="project-card featured" href="#viewability">
+      <span class="eyebrow">Graphics · Unity SDK · 2020</span>
+      <h3>Measuring what the player can actually see</h3>
+      <p>I replaced physics-based visibility estimates with GPU sampling of the rendered image.</p>
+      <div class="metric"><strong>1,024 vs 120</strong><span>GPU pixel samples compared with CPU rays</span></div>
+      <span class="card-link">Read the case study <span aria-hidden="true">↗</span></span>
+    </a>
+<a class="project-card featured" href="#numbers">
+      <span class="eyebrow">Data reliability · 2026</span>
+      <h3>When a successful job still produces bad data</h3>
+      <p>I mapped the data platform and introduced checks for empty inputs, stale outputs, late reports and missing values.</p>
+      <div class="metric"><strong>0 / 36,630</strong><span>queries hit the previous read errors after cutover</span></div>
+      <span class="card-link">Read the case study <span aria-hidden="true">↗</span></span>
+    </a></div>
   </section>
 
-  <section data-for="infra" hidden>
-    <h2>Can a commit reach prod without going through test?</h2>
-    <p class="intro">I built the deploy pipeline that took Frameplay's analytics platform to production. Each environment has its own branch, and prod only accepts commits already promoted through test. Watch the red commit try to skip it.</p>
-    <figure class="diagram" data-diagram="promote"><figcaption>How a change reaches production. A commit that skips test is turned away at the gate.</figcaption></figure>
-    <a class="more" href="#platform">Read the case study →</a>
+  <section class="section" id="more-work">
+    <div class="section-heading"><div><p class="eyebrow">More projects</p><h2>Other things I’ve worked on</h2></div><p class="section-note">The smaller stories matter too: a production crash, a release migration, a test harness or a better way to use a build machine.</p></div>
+    <div class="archive-grid"><a class="project-card" href="#webview">
+      <span class="eyebrow">Native SDK · Android · 2023–2024</span>
+      <h3>Running buyer scripts inside a game</h3>
+      <p>A hidden WebView executes programmatic ad markup without drawing it over the game.</p>
+      <div class="metric"><strong>2,000×+</strong><span>increase in ad inventory</span></div>
+      <span class="card-link">Read the case study <span aria-hidden="true">↗</span></span>
+    </a>
+<a class="project-card" href="#alerting">
+      <span class="eyebrow">Infrastructure · 2026</span>
+      <h3>Making alerting and access reproducible</h3>
+      <p>Datadog monitors, CI permissions and scaling rules moved into code.</p>
+      <div class="metric"><strong>22 → 0</strong><span>alerts during a 70-hour soak test</span></div>
+      <span class="card-link">Read the case study <span aria-hidden="true">↗</span></span>
+    </a>
+<a class="project-card" href="#textures">
+      <span class="eyebrow">Graphics · Unity · 2020</span>
+      <h3>Uploading textures without a frame hitch</h3>
+      <p>Chunked GPU uploads and platform-native decoding kept large ad textures from monopolising a frame.</p>
+      <div class="metric"><strong>~600 → 174 MB</strong><span>Android texture memory in a worst-case test scene</span></div>
+      <span class="card-link">Read the case study <span aria-hidden="true">↗</span></span>
+    </a>
+<a class="project-card" href="#unityv3">
+      <span class="eyebrow">Unity SDK · 2022–2023</span>
+      <h3>Moving a shipped plugin onto a shared core</h3>
+      <p>I moved the Unity plugin onto the shared C++ SDK and wrote the project upgrader.</p>
+      <div class="metric"><strong>v2 → v3</strong><span>released August 2023 with an editor upgrader</span></div>
+      <span class="card-link">Read the case study <span aria-hidden="true">↗</span></span>
+    </a>
+<a class="project-card" href="#smoke">
+      <span class="eyebrow">Test engineering · Unity · 2021–2023</span>
+      <h3>Testing more Unity combinations overnight</h3>
+      <p>A rotating set of builds covered Unity versions, render pipelines and platforms on a single build machine.</p>
+      <div class="metric"><strong>1,512</strong><span>possible combinations on one build machine</span></div>
+      <span class="card-link">Read the case study <span aria-hidden="true">↗</span></span>
+    </a>
+<a class="project-card" href="#agents">
+      <span class="eyebrow">Engineering workflow · 2026</span>
+      <h3>Delegating code, keeping engineering judgement</h3>
+      <p>A multi-agent workflow with explicit review, test and release gates.</p>
+      <div class="metric"><strong>900+</strong><span>decisions and actions recorded over five weeks</span></div>
+      <span class="card-link">Read the case study <span aria-hidden="true">↗</span></span>
+    </a></div>
   </section>
 
-  <section id="cases">
-    <h2>Case studies <button id="clear" hidden></button></h2>
-    <div class="grid" id="grid">
-      <a class="card" href="#platform" data-lens="data infra">
-        <span class="tag">Data platform · 2026</span><h3>An inherited analytics platform, taken to production</h3><p>I took over Frameplay's part-built analytics platform from its original author and shipped it across dev, test and prod.</p>
-        <span class="fig">1,700 → 3,100+<small>passing Python tests, September to November</small></span><span class="open">Open case study →</span></a>
-      <a class="card" href="#numbers" data-lens="data">
-        <span class="tag">Data correctness · 2026</span><h3>Making a green status mean the numbers are right</h3><p>I mapped Frameplay's datasets and what feeds and reads them, then proposed and ran a project to make a job's status show whether its output is right.</p>
-        <span class="fig">0 of 36,630<small>queries hit the old read errors after cutover</small></span><span class="open">Open case study →</span></a>
-      <a class="card" href="#alerting" data-lens="infra">
-        <span class="tag">Infrastructure · 2026</span><h3>Alerting and access, managed as code</h3><p>Datadog monitors and CI pipeline permissions written as code, plus new scaling rules for the impression tracker.</p>
-        <span class="fig">22 → 0<small>alerts in a 70-hour soak: old monitor, then its replacement</small></span><span class="open">Open case study →</span></a>
-      <a class="card" href="#native" data-lens="sdk">
-        <span class="tag">Native SDK · 2023 to 2026</span><h3>One native SDK core, five platforms, one engineer</h3><p>The C++ core behind Frameplay's Unity and Unreal plugins, and my work on its unreleased 8.0 line.</p>
-        <span class="fig">300 → 1,200+<small>GoogleTest cases on the 8.0 working branch</small></span><span class="open">Open case study →</span></a>
-      <a class="card" href="#webview" data-lens="sdk">
-        <span class="tag">Unity and native SDK · 2023 to 2024</span><h3>Running a buyer's tracking scripts inside someone else's game</h3><p>A hidden WebView runs the HTML and JavaScript that programmatic buyers send with a bid, off the game's thread.</p>
-        <span class="fig">2,000×+<small>increase in ad inventory</small></span><span class="open">Open case study →</span></a>
-      <a class="card" href="#viewability" data-lens="sdk">
-        <span class="tag">Unity SDK · 2019 to 2020</span><h3>Measuring whether a player can see an ad</h3><p>GPU pixel sampling replaced CPU raycasts for viewability measurement in Frameplay's Unity plugin.</p>
-        <span class="fig">1,024 vs 120<small>samples per ad, at most</small></span><span class="open">Open case study →</span></a>
-      <a class="card" href="#textures" data-lens="sdk">
-        <span class="tag">Unity SDK · 2020</span><h3>Loading ad textures without a frame hitch</h3><p>Chunked GPU upload, a native image decoder per platform and a web worker on WebGL.</p>
-        <span class="fig">~600 → 174 MB<small>Android texture memory in a worst-case test scene</small></span><span class="open">Open case study →</span></a>
-      <a class="card" href="#unityv3" data-lens="sdk">
-        <span class="tag">Unity SDK · 2022 to 2023</span><h3>Moving a shipped Unity plugin onto a shared native core</h3><p>Version 3 of Frameplay's ad SDK plugin for Unity moved it onto the shared C++ core. I wrote the upgrader that brings version 2 projects across.</p>
-        <span class="fig">v2 → v3<small>released August 2023, with an editor upgrader</small></span><span class="open">Open case study →</span></a>
-      <a class="card" href="#smoke" data-lens="sdk infra">
-        <span class="tag">Unity SDK · 2021 to 2023</span><h3>Nightly tests across more Unity setups than one night can run</h3><p>PowerShell scripts that ran the Unity SDK's tests in a different mix of Unity versions, render pipelines and platforms each night.</p>
-        <span class="fig">1,512<small>combinations the scripts could generate on one build machine</small></span><span class="open">Open case study →</span></a>
-      <a class="card" href="#agents" data-lens="data infra">
-        <span class="tag">AI-assisted engineering · 2026</span><h3>Seven agents, one engineer accountable</h3><p>A multi-agent workflow where agents write the code and I authorise every release.</p>
-        <span class="fig">900+<small>decisions and actions logged in five weeks</small></span><span class="open">Open case study →</span></a>
+  <section class="section" id="case-studies">
+    <div class="section-heading"><div><p class="eyebrow">Engineering notes</p><h2>Inside the work</h2></div><p class="section-note">Longer write-ups, including the constraints, decisions and results. These are the details I’d want to discuss in an interview.</p></div>
+    <nav class="case-index" aria-label="Case study index"><a href="#platform">An unfinished analytics platform, in production</a><a href="#native">A native SDK across five platforms</a><a href="#viewability">Measuring what the player can actually see</a><a href="#numbers">When a successful job still produces bad data</a><a href="#webview">Running buyer scripts inside a game</a><a href="#alerting">Making alerting and access reproducible</a><a href="#textures">Uploading textures without a frame hitch</a><a href="#unityv3">Moving a shipped plugin onto a shared core</a><a href="#smoke">Testing more Unity combinations overnight</a><a href="#agents">Delegating code, keeping engineering judgement</a></nav>
+    <div id="studies"><article class="case-study" id="platform">
+<p class="tag">Data platform · 2026</p>
+<h2 id="platform-title">An inherited analytics platform, taken to production</h2>
+<p class="case-intro">I took over Frameplay's part-built analytics platform from its original author and shipped it across dev, test and prod.</p>
+<h3>Context</h3>
+<p>The platform was part-built when I took it over: SQLMesh models on Athena and Iceberg, a Rust job scheduler on ECS Fargate, and Terraform. It had 45 SQLMesh models when I took it over and has 52 now. It had not yet been deployed to production.</p>
+<h3>The constraints</h3>
+<ul class="did">
+<li>Dev, test and prod shared one data catalogue, and table names did not carry the environment. The same code deployed to two environments claimed the same physical tables.</li>
+<li>SQLMesh kept its record of what had been built in a file that only one process could write.</li>
+<li>There was no working deploy pipeline, so deploys were done by hand.</li>
+</ul>
+<h3>Design decisions</h3>
+<ul class="did">
+<li>State in Postgres, not a lock around the file. A lock would have kept an unsupported state store and added machinery around it. Postgres is a supported backend that takes more than one writer.</li>
+<li>A paused scheduler during deploys. The file lock had also been the only thing stopping a scheduled run and a deploy from writing the same interval twice, so the deploy now pauses the scheduler around every task that writes state.</li>
+<li>One branch per environment, which matched how the company's other repositories deploy.</li>
+<li>A gate in front of prod. With a branch per environment, a push straight to the prod branch would deploy prod, and an approval step only asks whether someone meant it. The gate checks that the commit has already been through test.</li>
+</ul>
+<h3>Implementation</h3>
+<ul class="did">
+<li>Stood up separate dev, test and prod environments, each with its own schemas, write scope and warehouse prefix.</li>
+<li>Moved SQLMesh state from a single-writer DuckDB file on a network disk to Postgres.</li>
+<li>Built the deploy pipeline: one branch per environment, and prod only accepts commits already promoted through test.</li>
+<li>Ported finance and billing datasets into versioned models with decimal money columns, uniqueness audits and a monthly reconciliation.</li>
+<li>Hardened the Rust scheduler, which runs over 40 production jobs: repaired six alarms, added a dispatch canary, and made a timed-out SQL job stop fully before the next one starts.</li>
+</ul>
+<h3>Under the hood</h3>
+<figure class="diagram" data-diagram="promote"><figcaption>How a change reaches production. A commit that skips test is turned away at the gate.</figcaption></figure>
+<h3>What the first promotion showed</h3>
+<p>The first promotion to test failed on a permission error. It showed that a dev view and a test view were reading the same physical table. I gave each environment its own schema prefix and made that a condition of the production deploy. The check at the end found 44 views per environment, each reading only its own tables.</p>
+<h3>Outcome</h3>
+<p>Before the first production deploy I planned every stack by hand, read-only. The test environment had already been deployed from an empty store, and its timings went into the runbook for prod. I ran that first deploy in October 2026. By November the work came to about 160 merged pull requests. The largest model I inherited now adds about 1.1 billion rows a day in production.</p>
+<h3>Technologies</h3>
+<ul class="tech-list"><li>SQLMesh</li><li>Athena</li><li>Iceberg</li><li>Rust</li><li>ECS Fargate</li><li>Postgres</li><li>Terraform</li><li>CircleCI</li></ul>
+</article>
+<article class="case-study" id="native">
+<p class="tag">Native SDK · 2023 to 2026</p>
+<h2 id="native-title">One native SDK core, five platforms, one engineer</h2>
+<p class="case-intro">The C++ core behind Frameplay's Unity and Unreal plugins, and my work on its unreleased 8.0 line.</p>
+<h3>Context</h3>
+<p>The shared core is C++ with a flat C interface that the Unity and Unreal plugins call. I was its only engineer in 2025 and 2026. The released SDKs were sending 20 to 40 million ad requests a day through mid-2026.</p>
+<h3>The constraints</h3>
+<ul class="did">
+<li>One C++ core has to build for 13 targets across Windows, macOS, Linux, iOS and Android.</li>
+<li>It is called from C# in Unity and C++ in Unreal, and it reaches Kotlin on Android and Objective-C on iOS. Each of those languages represents an empty value differently.</li>
+<li>No network call may happen before the player's consent is known.</li>
+</ul>
+<h3>Design decisions</h3>
+<ul class="did">
+<li>One Zig build file in place of CMake, vcpkg and PowerShell. It builds everything with one command and cross-compiles without toolchain files or a choice of generator. Gradle and Xcode only package the results.</li>
+<li>Each platform's own HTTP stack in place of a third-party wrapper, so the SDK carries no HTTP dependency of its own.</li>
+<li>On Android, HttpURLConnection and not OkHttp. It adds no new dependency, so it cannot clash with a version of OkHttp already inside a publisher's game.</li>
+<li>Consent starts as unknown. The core holds back start-up, network calls and advertising-ID access until the engine reports that consent was granted or denied.</li>
+</ul>
+<h3>Implementation</h3>
+<ul class="did">
+<li>Replaced CMake, vcpkg and PowerShell with a single Zig build that cross-compiles the SDK and its dependencies for every platform from one macOS host.</li>
+<li>Replaced a third-party HTTP wrapper with platform-native backends: NSURLSession, WinHTTP, libcurl and an Android bridge written in Kotlin.</li>
+<li>Added a consent state API that holds back network calls and advertising-ID access until consent is resolved.</li>
+<li>Added libFuzzer harnesses, sanitiser lanes, and iOS and Android device tests.</li>
+<li>Rebuilt CI on CircleCI in place of Jenkins, with platform fan-out, build caching and short-lived credentials.</li>
+<li>Made the SDK compatible with Android 16 KB page sizes and delivered updated packages to publishers in October 2025, ahead of the Google Play deadline.</li>
+</ul>
+<h3>Under the hood</h3>
+<figure class="diagram" data-diagram="layers"><figcaption>The engine plugins call one C++ core through a flat C interface. The core passes each network request to the native networking code for that platform.</figcaption></figure>
+<h3>Outcome</h3>
+<p>I prepared the 8.0 line in 2026, directing AI-assisted development. Its changelog lists 4 breaking changes and 11 features across Windows, macOS, Linux, iOS and Android. It had not been released when the SDK work stopped. As of November 2026, Unity 3.8.2 on native 7.0.x carries 90% of SDK sessions.</p>
+<h3>Technologies</h3>
+<ul class="tech-list"><li>C++</li><li>Zig</li><li>Kotlin</li><li>Objective-C++</li><li>GoogleTest</li><li>libFuzzer</li><li>CircleCI</li></ul>
+</article>
+<article class="case-study" id="viewability">
+<p class="tag">Unity SDK · 2019 to 2020</p>
+<h2 id="viewability-title">Measuring whether a player can see an ad</h2>
+<p class="case-intro">GPU pixel sampling replaced CPU raycasts for viewability measurement in Frameplay's Unity plugin.</p>
+<h3>Context</h3>
+<p>An in-game ad only counts if the player could see it. Frameplay's Unity plugin used to measure that with CPU raycasts: up to 120 for one ad, and fewer for each ad as more came on screen. A ray can only hit a physics collider, which is usually a simpler shape than the object the player sees.</p>
+<h3>The constraints</h3>
+<ul class="did">
+<li>The measurement has to work on the frame as the player sees it, after the game has applied its own lighting, fog and colour correction. A darker or washed-out ad still has to count as visible.</li>
+<li>There is no general way to take a game's lighting back out of a rendered image so that it can be compared with the original.</li>
+<li>It had to be cheap on the GPU, and compute shaders were ruled out because not enough devices supported them.</li>
+</ul>
+<h3>Design decisions</h3>
+<ul class="did">
+<li>I wrote up nine shader approaches, from comparing colours to comparing edges, and tried machine learning as well. The learned models reached between 75 and 85% accuracy.</li>
+<li>I scored each approach on 14 artificial test scenes where the true visibility was known to be 0%, 50% or 100%, under different lighting and with different objects in the way.</li>
+<li>Comparing colours failed in a telling way. With a wall in front of an ad, the colour-based version adjusted the wall's lighting until it resembled the ad, and reported the ad as 75% visible.</li>
+<li>Comparing the direction of edges won. Lighting changes how strong an edge is, but not which way it runs. It took accuracy in my test scenes from around 80% to around 90%.</li>
+</ul>
+<h3>Implementation</h3>
+<ul class="did">
+<li>Designed and built GPU pixel sampling in 2020, taking up to 1,024 samples per ad.</li>
+<li>Documented nine candidate approaches and built an accuracy test suite that compared each against a ground-truth mask.</li>
+<li>Profiled the chosen approach on Windows, WebGL, macOS, iOS and Android.</li>
+<li>Before that, moved the visibility checks onto Unity Jobs and Burst. On a low-end Android device with 20 ad spaces, median ray-setup time fell from about 1.3 ms to 0.5 ms.</li>
+</ul>
+<h3>Under the hood</h3>
+<figure class="diagram sampling">
+<canvas aria-label="The same ad twice, partly covered by a star-shaped object. On the left, rays test a circular collider around the object. On the right, GPU samples test the star as drawn." height="310" role="img" width="720"></canvas>
+<div class="stats"><div>Ground truth<b data-s="0">-</b>what the player sees</div><div>GPU sampling<b data-s="1">-</b><span data-d="1">1,024 samples</span></div><div>Raycasts<b data-s="2">-</b><span data-d="2">120 rays</span></div></div>
+<figcaption>An illustration of the idea, not the SDK's code. Move your pointer over either ad to place the object.</figcaption>
+</figure>
+<p>The diagram shows the idea. The shipped version did this for up to four ads in one pass:</p>
+<ol class="did">
+<li>After the frame is drawn, copy the screen to a texture.</li>
+<li>Read each ad's area from that copy and straighten it into a 64 by 64 greyscale square. Parts of the ad outside the camera's view count as blocked.</li>
+<li>Draw the original ad into a matching square, the way the screen would have sampled it.</li>
+<li>For both squares, work out the direction in which brightness changes at each pixel.</li>
+<li>At 32 by 32, compare the two sets of directions. Only pixels where the original ad has real detail are counted, which is why 1,024 is the upper limit.</li>
+<li>Reduce that to one value per ad and read it back to the CPU without holding up the frame.</li>
+</ol>
+<p>An earlier, colour-based version of pixel sampling is described in public, in the Figure 8 section of a patent application Frameplay filed in 2020: <a href="https://patents.google.com/patent/US20220126206A1/en">US20220126206A1</a>. The application is for a different invention and I am not one of its named inventors.</p>
+<h3>Outcome</h3>
+<p>GPU sampling reads the rendered pixels, so it follows the outline of whatever is drawn in front of the ad. Move the object across either ad above and compare both estimates with the ground truth.</p>
+<h3>Technologies</h3>
+<ul class="tech-list"><li>Unity</li><li>HLSL</li><li>Render textures</li><li>Async GPU readback</li><li>Jobs and Burst</li></ul>
+</article>
+<article class="case-study" id="numbers">
+<p class="tag">Data correctness · 2026</p>
+<h2 id="numbers-title">Making a green status mean the numbers are right</h2>
+<p class="case-intro">I mapped Frameplay's datasets and what feeds and reads them, then proposed and ran a project to make a job's status show whether its output is right. By November 2026, 65 tickets were done.</p>
+<h3>Context</h3>
+<p>A job could finish with a success status and still have produced no data, stale data or wrong data. The status only showed that the job had run. Before proposing changes, I recorded what the platform contained: the datasets, the pipelines that feed them and what reads them.</p>
+<figure class="diagram" data-diagram="status"><figcaption>An illustration. Five runs report success. Where a report never arrived nothing ran, so there is no status at all, which looks the same as no problem. The checks compare each status with what the run produced, and a run that could not be checked is not counted as healthy.</figcaption></figure>
+<h3>The constraints</h3>
+<ul class="did">
+<li>A green tick says one thing: the job did not throw an error. A job that succeeds on empty input also refreshes the "last updated" signal, so it produces evidence that everything is fine.</li>
+<li>Some tables are copies of a production database. Every ten minutes each copy was deleted and rewritten in place, while it was being read. A query that landed in the gap got an error, or zero rows and a success status.</li>
+<li>Queries arrived almost continuously, so there was no quiet moment to rewrite a table in.</li>
+<li>The inherited scheduler let test and production share Athena data and overwrite each other, left software versions unpinned, and let updates kill running jobs.</li>
+</ul>
+<h3>Design decisions</h3>
+<ul class="did">
+<li>A catalogue that admits what it does not know. Each fact cites saved evidence and is labelled measured, declared, derived or unknown. A confidently wrong catalogue is worse than none, because people will trust it.</li>
+<li>Checks that never let "could not check" count as "healthy". Each one looks for evidence a job's own status cannot give: whether the source had rows, how fresh the output is, whether a report arrived.</li>
+<li>Retries alone were not the fix. A retry turns the status green without removing the fault.</li>
+<li>Each changed load is written to a new folder, and readers are moved to it in one step. I dropped three earlier designs, each for a specific flaw. One let storage delete any copy that had not been refreshed recently, including the copy in use: if the publisher had stopped for long enough, every table would have emptied, and queries would still have reported success.</li>
+<li>Moving the tables to a different table format, Iceberg, is probably the right long-term answer. I kept it as a separate decision.</li>
+<li>I switched the state store from DuckDB to PostgreSQL so multiple writes could run at once, and made plans refuse bad values before any CI time or data was wasted.</li>
+</ul>
+<h3>Implementation</h3>
+<p><strong>Know what exists</strong></p>
+<ul class="did">
+<li>Built a catalogue of 196 datasets, the 33 pipelines that feed them, and 91 readers: QuickSight data sets, dashboards and an analysis, Tableau workbooks, backend services and reporting pages in Frameplay's own web app. The platform runs about 90,000 production Athena queries a month. The catalogue holds 713 recorded facts, and about 500 of them were measured directly from saved observations.</li>
+<li>Wrote a data dictionary covering 203 production objects, and the runbooks the platform is now operated from.</li>
+</ul>
+<p><strong>Catch what fails quietly</strong></p>
+<ul class="did">
+<li>Designed checks for jobs that succeed without producing data: empty sources, stale outputs, late reports and missing exchange rates. Seven run on a schedule in production.</li>
+<li>Changed the older data jobs so that a failure the code had caught still ends the run as failed, and sends one alert. A test that fires the alert check 15 times at once for the same failure publishes exactly one alert.</li>
+<li>Added an hourly check on one data feed for fields the source has removed. In its first real event it named the removed field 15 minutes after the first failed run.</li>
+</ul>
+<p><strong>Fix what was wrong</strong></p>
+<ul class="did">
+<li>Shipped a publisher that swaps each copied database table in one step, so analysts never read a half-written table. It publishes 64 of the 70 copied tables and holds the other 6 back on purpose.</li>
+<li>Corrected the models behind finance and partner reporting. Each fix came with unit tests that fail on the old logic.</li>
+<li>Rebuilt six weeks of ad-request data in stages: 495.5 million rows across 1,039 hours, with identical row counts and record IDs before and after.</li>
+</ul>
+<h3>Under the hood</h3>
+<figure class="diagram" data-diagram="estate"><figcaption>An illustration, not the real catalogue. It traces what feeds each dataset and what reads it. About 500 of its 713 facts were measured directly from saved observations.</figcaption></figure>
+<figure class="diagram" data-diagram="publish"><figcaption>How a table is published. A full copy is written and verified beside the old one, then readers are switched to it in one step.</figcaption></figure>
+<h3>Outcome</h3>
+<p>65 tickets were complete by November 2026. In the three days after the publisher went live, none of 36,630 queries hit the old read errors. Since late October it has run over 2,700 cycles and 10,700 table swaps in production with no failed swap. Ad operations built Tableau dashboards on a trusted Bronze/Silver/Gold foundation, billing data jobs are in one place, and unwanted messages are no longer sent.</p>
+<h3>Technologies</h3>
+<ul class="tech-list"><li>Athena</li><li>Glue</li><li>Iceberg</li><li>Lambda</li><li>DMS</li><li>Step Functions</li><li>Go</li><li>Python</li><li>Datadog</li></ul>
+</article>
+<article class="case-study" id="webview">
+<p class="tag">Unity and native SDK · 2023 to 2024</p>
+<h2 id="webview-title">Running a buyer's tracking scripts inside someone else's game</h2>
+<p class="case-intro">A hidden WebView runs the tracking markup that programmatic buyers send with a bid. I wrote the C++ core side and the Unity glue, and later ported the Android side into the shared native core.</p>
+<h3>Context</h3>
+<p>A programmatic buyer answers a bid with ad markup: a piece of HTML and JavaScript, part of the OpenRTB standard, that carries the buyer's own tracking. Frameplay's SDK drew ads as images on surfaces inside a game and had no browser to run that markup in. A planning page from August 2023 records that this had caused roadblocks with potential demand partners. The aim was that a buyer should not have to change its bid response to work with Frameplay.</p>
+<h3>The constraints</h3>
+<ul class="did">
+<li>The page is never shown. The ad still reaches the game as an image, and the WebView exists only so the buyer's scripts run on the device. That leaves the SDK with no reliable way to tell whether a page worked.</li>
+<li>An Android WebView may only be touched on the app's UI thread, and the SDK is called from the game's thread. Code that checks the WebView on one thread and uses it later on the other can find it gone in between.</li>
+<li>A Java callback object can outlive the C++ object it points to, and the handle C++ uses to call Java is only valid inside one call on one thread.</li>
+<li>Some devices cannot create a WebView at all.</li>
+<li>It runs inside someone else's game, so its cost had to be measured in a running game.</li>
+</ul>
+<h3>Design decisions</h3>
+<ul class="did">
+<li>One WebView for the whole session, with the pages queued, and not one WebView per ad. This was the team's design.</li>
+<li>The queue and its timer live in the shared C++ core. They replaced a queue that had been inside the Unity plugin's Android code.</li>
+<li>Each page is held open for a fixed time set by the server, whatever the WebView's load callbacks say, because the SDK cannot reliably tell whether a server-provided page worked. The SDK does not retry.</li>
+<li>Markup runs even when the response carries no ad, so scripts such as invalid-traffic checks can run without an ad on screen.</li>
+<li>An "unsupported" state. Creating the WebView is wrapped so that a failure sets a state the rest of the SDK checks, and the SDK tells the ad server at the start of a session whether the device can run HTML.</li>
+<li>One Android archive for the native version. It holds both the compiled C++ libraries and the Java classes that call each other. In Unity 3.8.1 it also replaced four plugin folders, one per CPU architecture, with one file.</li>
+</ul>
+<h3>Implementation</h3>
+<ul class="did">
+<li>Wrote the C++ core side in November 2023: reading the markup from the ad response, a queue of text commands to the engine, running markup when no ad is returned, and the timed queue.</li>
+<li>Connected the core to the Unity plugin's WebView, which a colleague had written, and hardened it: the page's console messages go to the SDK log, each page reports success or failure once, and a device that cannot create a WebView is marked unsupported.</li>
+<li>Wrote an end-to-end test that proves the JavaScript ran. The test page posts a freshly generated random value to a small web app, and the test then checks that the value arrived.</li>
+<li>Profiled it in a running game on my own Android phone. Loading production markup used about 187 ms of CPU time on one background thread over about two seconds, 133 ms of it verifying server certificates.</li>
+<li>In 2024, ported the Android WebView into the shared native core: a bridge between C++ and Java, the Java packaged in an Android archive, and tests that run on a device. It is listed in native 7.0.0 (October 2024) with five related fixes.</li>
+</ul>
+<h3>Under the hood</h3>
+<figure class="diagram" data-diagram="markup"><figcaption>An illustration. The ad reaches the game as an image, as before. Its markup waits in a queue in the core, then runs in a hidden WebView on the UI thread, where the buyer's scripts call the buyer's servers.</figcaption></figure>
+<ol class="did">
+<li>At start-up the plugin creates one hidden, full-screen WebView on the phone's UI thread and waits up to 5 seconds for it to be ready. The SDK then tells the ad server whether this device can run HTML.</li>
+<li>An ad response can carry the buyer's markup, wrapped in a minimal HTML page, with how long to keep the page open.</li>
+<li>The core downloads the image and shows it on the in-game surface as before. When the image has loaded, the core puts the page in a first-in, first-out queue.</li>
+<li>A timer thread in the core releases one page per hold interval, so only one page is open at a time.</li>
+<li>On the engine's next update the Unity plugin picks the page up and passes it to its Java code, which posts the load to the UI thread.</li>
+<li>The hidden WebView runs the buyer's scripts, which call the buyer's servers from the device. Nothing from the page is drawn. The plugin reports the page's success or failure back to the core.</li>
+</ol>
+<p>On iOS the equivalent is a hidden WKWebView, which colleagues wrote.</p>
+<h3>One crash</h3>
+<p>On 6 June 2024 a publisher reported a frequent Android crash that was blocking the global rollout of its game. A colleague could not reproduce it. The WebView plugin checked that its WebView existed on the calling thread, then used it later on the UI thread without checking again. I had fixed the same race in the page-load path in April, and the same pattern was still in three other methods. I added the missing checks, five lines in one Java file, and committed the fix about 50 minutes after the ticket was opened. It went out in Unity 3.7.2 the next day. Two weeks later the publisher confirmed the crashes had stopped.</p>
+<h3>Outcome</h3>
+<p>The first end-to-end test to succeed, in November 2023 on Unity on Android, made impressions appear in the buyer's own reporting. Experimental support went out in Unity 3.5.2 (December 2023), and the work was closed in April 2024 as rolled out and passing end-to-end tests. It increased ad inventory by over 2,000 times. The native Android version is in native 7.0.0, and publishers' games kept running markup through the Unity plugin's WebView.</p>
+<h3>Technologies</h3>
+<ul class="tech-list"><li>C++</li><li>C#</li><li>Java</li><li>JNI</li><li>Android WebView</li><li>Unity</li><li>GoogleTest</li></ul>
+</article>
+<article class="case-study" id="alerting">
+<p class="tag">Infrastructure · 2026</p>
+<h2 id="alerting-title">Alerting and access, managed as code</h2>
+<p class="case-intro">Frameplay's Datadog monitors and CI pipeline permissions written as code, plus new scaling rules for the impression tracker.</p>
+<h3>Context</h3>
+<p>Monitors were applied by hand and the CI config for monitor changes was disabled. Error alerts based on percentages were unreliable on services with little traffic, and one monitor fired on errors it should have ignored.</p>
+<h3>The constraints</h3>
+<ul class="did">
+<li>Most environments are nearly idle, so the share of failing requests swings on a handful of them. On an idle load balancer, two bad requests can read as a 50% error rate.</li>
+<li>The tracker's autoscaling reacted over minutes to traffic that could jump within one.</li>
+</ul>
+<h3>Design decisions</h3>
+<ul class="did">
+<li>Counts on quiet services and percentages on busy ones. A count of errors per 15 minutes means the same thing at any traffic level. On the busy production exchange a count would only restate the day's traffic, so it keeps percentages.</li>
+<li>Thresholds from measured traffic. A threshold at the 99th percentile would have notified 5 to 13 times in 14 days, almost all of it scanner traffic. The level I chose would have notified none.</li>
+<li>A soak before switching. A new monitor runs in production beside the old one, recording what it would have done and notifying nobody.</li>
+<li>A pipeline that plans and never applies. The stacks had only ever been applied by hand, so the first plans needed reading before anything was allowed to act on them.</li>
+<li>Two roles for CI. The deploy role can write to every environment, so only the three deploy branches may use it. Any branch can use the plan role, so it has no write actions.</li>
+<li>Step scaling on a one-minute alarm. The built-in policies waited for three one-minute readings above target and then added tasks gradually.</li>
+</ul>
+<h3>Implementation</h3>
+<ul class="did">
+<li>Became the main contributor to the Datadog monitors-as-code repository and replaced its disabled CI config with a plan-only pipeline covering every stack.</li>
+<li>Added count-based load balancer error monitors across four services where percentage alerts were unreliable, with thresholds sized from 14 days of measured traffic.</li>
+<li>Corrected 18 Fargate memory monitors across five services through the shared module.</li>
+<li>Wrote the IAM permissions for CI pipelines across six repositories. The analytics deploy role is restricted to its three deploy branches, and feature branches get a read-only plan role.</li>
+<li>With a colleague, diagnosed slow scale-out on the impression tracker, then implemented one-minute step scaling and wrote the capacity runbook.</li>
+<li>Switched 14 Firehose streams to GZIP Parquet. Files came out 25 to 53% smaller on most streams.</li>
+</ul>
+<h3>Under the hood</h3>
+<figure class="diagram" data-diagram="roles"><figcaption>Which role the analytics pipeline gets depends on its branch. A feature branch can only preview a change. Only the three deploy branches can apply one.</figcaption></figure>
+<p>The replacement exchange monitor fires only when two things are true for the same partner: the failure rate is over its threshold, and the request volume is over a minimum.</p>
+<h3>Outcome</h3>
+<p>In a 70-hour production soak the old exchange monitor fired 22 times and its replacement none. All 22 were one error class that the new monitor excludes by design.</p>
+<h3>Technologies</h3>
+<ul class="tech-list"><li>Datadog</li><li>Terraform</li><li>OpenTofu</li><li>IAM</li><li>CircleCI</li><li>ECS Fargate</li><li>Firehose</li></ul>
+</article>
+<article class="case-study" id="textures">
+<p class="tag">Unity SDK · 2020</p>
+<h2 id="textures-title">Loading ad textures without a frame hitch</h2>
+<p class="case-intro">Chunked GPU upload, a native image decoder per platform and a web worker on WebGL, in Frameplay's Unity plugin.</p>
+<h3>Context</h3>
+<p>Frameplay's Unity plugin downloads ad images while the game is running. Unity's built-in image loading sends a whole image to the GPU in one step, and a large ad could stall the game for more than 100 ms.</p>
+<h3>The constraints</h3>
+<ul class="did">
+<li>Uploading an image in pieces needs its decoded pixels, and Unity does not expose its own image decoder. A separate decoder had to be built for every platform.</li>
+<li>A browser cannot run that native decoder on a background thread, so WebGL needed a different design.</li>
+</ul>
+<h3>Design decisions</h3>
+<ul class="did">
+<li>A native decoder (stb_image, a public-domain C library) on a background thread, with the upload split into chunks, on Windows, macOS, Android and iOS.</li>
+<li>Unity's own loader stays as the fallback on platforms without the native decoder.</li>
+<li>On WebGL, a web worker. It was the only way to get the decoding onto a separate thread.</li>
+<li>Each ad is drawn into a mipmapped render texture, capped at 2048 pixels in a 16-bit colour format. The mipmaps stopped ads flickering at a distance, and the cap and the format kept memory down.</li>
+</ul>
+<h3>Implementation</h3>
+<ul class="did">
+<li>Built ad texture loading that avoids frame hitches: chunked GPU upload, a native image decoder compiled per platform, and a WebGL path that decodes in a web worker.</li>
+<li>Added a pixel-difference test for the chunked path, which found bugs in the first version of the chunking.</li>
+<li>Rewrote the WebGL path three times in three days, until it was fast enough and had no memory problems.</li>
+</ul>
+<h3>Under the hood</h3>
+<figure class="diagram" data-diagram="chunks"><figcaption>An illustration. The decoded image goes to the GPU one chunk per frame, so no single frame carries the whole upload.</figcaption></figure>
+<ol class="did">
+<li>Download the compressed image.</li>
+<li>Decode it to raw pixels on a background thread.</li>
+<li>Copy one 512 by 512 chunk into a small texture that is reused for every chunk.</li>
+<li>Draw that chunk into its place in the ad's render texture, then wait a frame. Repeat until the image is complete.</li>
+<li>Keep showing the previous ad until the new one is ready, then switch.</li>
+</ol>
+<p>On WebGL a worker downloads and decodes the image, cuts it into chunks and hands each one to the main thread as a small PNG, which the browser decodes without blocking the page.</p>
+<h3>Outcome</h3>
+<p>Drawing each ad into a mipmapped render texture, capped at 2048 pixels in a 16-bit colour format, cut Android texture memory from about 600 MB to 174 MB in a worst-case test scene. The same test recorded shorter render times, close up and far away.</p>
+<h3>Technologies</h3>
+<ul class="tech-list"><li>Unity</li><li>C#</li><li>C</li><li>stb_image</li><li>WebGL</li><li>Web workers</li><li>Render textures</li></ul>
+</article>
+<article class="case-study" id="unityv3">
+<p class="tag">Unity SDK · 2022 to 2023</p>
+<h2 id="unityv3-title">Moving a shipped Unity plugin onto a shared native core</h2>
+<p class="case-intro">Version 3 of Frameplay's ad SDK plugin for Unity moved it onto the shared C++ core. I wrote the upgrader that brings version 2 projects across.</p>
+<h3>Context</h3>
+<p>Frameplay's Unity plugin is the ad SDK that game developers add to their Unity projects. Version 3 moved it onto the shared native core. Projects built on version 2 needed converting. The SDKs served 70 billion in-game ad requests in 2022, their peak year.</p>
+<h3>The constraints</h3>
+<ul class="did">
+<li>Version 2 shipped its components inside a compiled library. Every scene and prefab in a game pointed at them by that library's file ID and a number for each class.</li>
+<li>Version 3 ships the components as source scripts, with new IDs and a renamed ad space class. After a developer imports it, every ad space in their project shows as a missing script and Unity can no longer read its settings.</li>
+<li>Each project's copy of the old library has its own ID, so the upgrader has to work out what it was.</li>
+<li>Unity does not let code set the event hooks that a developer saved in the editor.</li>
+</ul>
+<h3>Design decisions</h3>
+<ul class="did">
+<li>An upgrade the developer starts from a menu, with a few documented manual steps around it.</li>
+<li>Work on the project files as text. Once version 3 is imported Unity cannot read the old components, so the upgrader reads and rewrites the scene and prefab files itself.</li>
+<li>Find each ad space again by its position. Nothing else identifies an ad space on both sides of the swap, so the upgrader records where each one sits in the world before the change and matches on that afterwards.</li>
+<li>Rename saved events in the file before Unity loads it, because Unity will not let code set them afterwards.</li>
+<li>Stop on an error and keep a record. The later stages do not run, and the developer restores their backup and sends the saved record to support.</li>
+</ul>
+<h3>Implementation</h3>
+<ul class="did">
+<li>Was a main contributor to version 3 of the plugin, released in August 2023.</li>
+<li>Wrote the editor upgrader that migrates version 2 scenes, ad spaces and prefabs to version 3.</li>
+<li>Tested the upgrader against six packaged sets of version 2 assets.</li>
+<li>Wrote the upgrade guide for publishers.</li>
+</ul>
+<h3>Under the hood</h3>
+<figure class="diagram" data-diagram="upgrade"><figcaption>The editor upgrader reads a version 2 project and converts its scenes, ad spaces and prefabs to version 3.</figcaption></figure>
+<ol class="did">
+<li>The developer backs up the project, removes the old SDK and imports version 3.</li>
+<li>The upgrader scans the project to work out the old library's ID.</li>
+<li>It reads every scene and prefab as text and swaps the old script references for the new ones.</li>
+<li>For each ad space it saves the old settings, and works out the world position by rebuilding the object hierarchy.</li>
+<li>It replaces the old channel and settings assets with the new settings asset.</li>
+<li>It opens each scene and prefab, finds each ad space by position, applies its settings and saves.</li>
+</ol>
+<p>Two cases need the developer. Prefab instances that contain ad spaces have to be unpacked first, and a helper script finds them. An ad space whose activation collider lives in another scene is logged for the developer to fix by hand.</p>
+<h3>Outcome</h3>
+<p>Version 3 of the plugin was released in August 2023 with the upgrader and the upgrade guide.</p>
+<h3>Technologies</h3>
+<ul class="tech-list"><li>Unity</li><li>C#</li><li>C++</li><li>Editor tooling</li></ul>
+</article>
+<article class="case-study" id="smoke">
+<p class="tag">Unity SDK · 2021 to 2023</p>
+<h2 id="smoke-title">Nightly tests across more Unity setups than one night can run</h2>
+<p class="case-intro">From 2021 to 2023 a set of PowerShell scripts ran the Unity SDK's tests in a different handful of Unity setups each night, and posted a table of passes and failures to Slack each morning. I wrote most of them.</p>
+<h3>Context</h3>
+<p>Frameplay's Unity plugin has to work in whatever project a game developer already has: old and new Unity versions, three render pipelines, several graphics APIs, on desktop and on phones. The tests themselves already existed, written by several engineers. They ran in a hosted cloud build that only executed them on a macOS machine, and in one stage of a Jenkins pipeline a colleague had added a month earlier. Everything else was tested by hand before a release.</p>
+<h3>The constraints</h3>
+<ul class="did">
+<li>There are too many setups to run. In mid-2022 the scripts could generate 1,512 combinations on the main Windows build machine alone: 4 Unity versions, 4 test targets, 3 render pipelines, 2 colour spaces, 2 scripting backends, 2 .NET API levels, graphics jobs on or off, and up to 6 graphics APIs.</li>
+<li>One project does not open cleanly in every Unity version. Each Unity year needs its own package list and settings files, and Unity 2019 and older had to be switched to the old asset import mode to stop endless re-import loops when run without a window.</li>
+<li>Compiling could fail the first time after a change of Unity version or render pipeline.</li>
+<li>Unity can hang on a build machine without saying so.</li>
+<li>On phones in a cloud device lab, and on console dev kits, Unity's normal results file could not be fetched.</li>
+<li>The tests shared a build machine with the per-commit pipeline, and running both at once caused collisions.</li>
+</ul>
+<h3>Design decisions</h3>
+<ul class="did">
+<li>A random handful each night, not the full set. I accepted that a given platform might not be picked on a given night.</li>
+<li>Picks that differ from each other. For each slot the script draws five candidates at random and keeps the one whose settings differ most from those already picked. The picker keeps no record of what earlier nights covered.</li>
+<li>A fixed baseline first. Random picks can miss a Unity version, so each run on the development branch began with one plain setup on every Unity version listed for that machine.</li>
+<li>Unity's own Test Framework, driven from the command line: edit-mode tests, play-mode tests in the editor, and the same play-mode tests built into a player.</li>
+<li>Runs at night, so that they did not collide with the per-commit pipeline on the same build machine.</li>
+<li>A cache of projects that were already compiled, to cut compile time. It only worked on Windows, and from June 2022 it was switched on only for Unity 2019.</li>
+</ul>
+<h3>Implementation</h3>
+<ul class="did">
+<li>Built the Unity SDK's command-line test runner and its PowerShell build scripts, and owned the nightly smoke tests across Unity versions, render pipelines, and desktop and mobile targets.</li>
+<li>Built the first version in about nine weeks in 2021: the runner in May, then the randomised picker, the HTML report, the Slack upload and the nightly scheduler in July.</li>
+<li>Added a watchdog. It prints the last log line every 10 seconds, stops Unity if it has used no CPU time while compiling, and enforces a time limit on compiling and on each run.</li>
+<li>Gave every run its own dated folder with the Unity logs, the results and a generated script that runs the same setup again.</li>
+<li>Extended a colleague's results mechanism so that the tests could also report from console dev kits.</li>
+</ul>
+<p>A colleague wrote the scripts that sent phone builds to the cloud device lab.</p>
+<h3>Under the hood</h3>
+<figure class="diagram" data-diagram="sweep"><figcaption>An illustration. Each night the scripts ran one plain setup per Unity version, then about five more chosen to be unlike each other, out of 1,512 on that machine.</figcaption></figure>
+<ol class="did">
+<li>On each build machine a PowerShell loop sleeps until a set time. In mid-2022 that was 21:45 Melbourne time.</li>
+<li>It runs one plain setup on each Unity version.</li>
+<li>It lists every combination for that machine and picks about five, each chosen to differ from the ones already picked.</li>
+<li>For each pick it rewrites the project's package files for that Unity year and render pipeline, then starts Unity without a window to set the pipeline, the colour space and a test flag.</li>
+<li>It starts Unity again with the Test Framework's arguments, to build and run the tests in the editor, in a built player or on a device. The watchdog stops a run that stalls or runs out of time.</li>
+<li>The logs, the results and the replay script go into that run's folder, and a summary goes to a shared drive.</li>
+<li>The next morning one machine merges every machine's summaries into an HTML table with the failures highlighted, and posts it to Slack.</li>
+</ol>
+<h3>Outcome</h3>
+<p>The scripts ran from July 2021 until late 2023. A page I kept in June 2022 lists 14 issues the smoke tests had surfaced. Two were later crossed out, and I rated two of the other twelve as high severity. They included pixel sampling possibly failing on iOS, black shaders on macOS with Unity 2021, and some Android devices lacking GPU read-back support. "Smoke tests all passing" became part of the SDK team's written definition of done. In December 2023 colleagues replaced the scripts with nightly Jenkins pipelines.</p>
+<h3>Technologies</h3>
+<ul class="tech-list"><li>PowerShell</li><li>Unity</li><li>Unity Test Framework</li><li>C#</li></ul>
+</article>
+<article class="case-study" id="agents">
+<p class="tag">AI-assisted engineering · 2026</p>
+<h2 id="agents-title">Seven agents, one engineer accountable</h2>
+<p class="case-intro">A multi-agent workflow where agents write the code and I authorise every release.</p>
+<h3>Context</h3>
+<p>From October 2026 the data and infrastructure work at Frameplay ran through a multi-agent workflow. Agents produce confident output that nobody has checked, so I set the workflow up around review and a paper trail.</p>
+<h3>The constraints</h3>
+<ul class="did">
+<li>One person cannot watch six terminals, and an agent reports with the same confidence whether or not it is right.</li>
+<li>Agent summaries go stale. A draft written days earlier can be wrong by the time it is used.</li>
+<li>A green CI run can pass for the wrong reason.</li>
+</ul>
+<h3>Design decisions</h3>
+<ul class="did">
+<li>Workers talk to the controller, not to me. I am not watching continuously, and one message with every pending decision beats six interruptions. The controller numbers each question and sends them in batches, each with a recommendation.</li>
+<li>The reviewer is never the author. An agent that did not write the change reviews it, read-only, in its own checkout.</li>
+<li>Reviews test the tests. The reviewer breaks the code on purpose and confirms that the tests fail.</li>
+<li>Claims are checked against the real query engine. The model tests run on DuckDB, which accepts some comparisons that Athena rejects.</li>
+</ul>
+<h3>Implementation</h3>
+<ul class="did">
+<li>Set up one controller agent and six worker agents on separate workstreams, using an open-source orchestration tool.</li>
+<li>Set the scope, made the decisions the agents escalated, and authorised every push, merge and production release.</li>
+<li>Had an agent that did not write the change review each substantial one, read-only, with mutation checks on the tests.</li>
+<li>Kept a numbered log of decisions and actions, a dated log per ticket, and from November a "How I tested this" section in each pull request.</li>
+</ul>
+<h3>Under the hood</h3>
+<figure class="diagram" data-diagram="agents"><figcaption>Workers raise questions and I decide. Substantial changes go to a read-only reviewer, and nothing is pushed, merged or released until I authorise it.</figcaption></figure>
+<h3>One review</h3>
+<p>On 12 November 2026 a pull request had all nine CI checks green. The reviewer rendered its SQL for Athena and ran one read-only query, which failed. A date column was being compared with a parameter that renders as text. DuckDB converts the text quietly and Athena does not. The review took 16 minutes. A fix, with a guard test that fails on the old code, was ready half an hour after the review was requested.</p>
+<h3>Outcome</h3>
+<p>That review caught a comparison that passed on DuckDB in CI but failed on Athena, before it reached production. Over five weeks the log passed 900 numbered decisions and actions.</p>
+<h3>Technologies</h3>
+<ul class="tech-list"><li>AI coding agents</li><li>Git worktrees</li><li>Mutation testing</li></ul>
+</article></div>
+  </section>
+
+  
+<section class="section skills-section" id="skills">
+  <div class="section-heading"><p class="eyebrow">Working toolkit</p><h2>Tools I use</h2></div>
+  <div class="skill-groups">
+    <div><h3>Languages</h3><p>C++ · C# · Go · Python · Rust · SQL · Zig</p></div>
+    <div><h3>Platforms & infrastructure</h3><p>AWS · Terraform · CircleCI · Datadog · Linux · Android · iOS</p></div>
+    <div><h3>Data & storage</h3><p>PostgreSQL · Athena · Iceberg · SQLMesh · Glue</p></div>
+    <div><h3>Real-time & graphics</h3><p>Unity · Unreal Engine · HLSL · Render textures · Houdini</p></div>
+  </div>
+</section>
+
+  <section class="section previous-section" id="experience">
+    <div class="section-heading"><p class="eyebrow">Earlier career</p><h2>Game technology at EA Criterion</h2></div>
+    <div class="previous-copy"><p>Before Frameplay, I was a Technical Artist at Electronic Arts / Criterion Games from July 2014 to July 2018. I built C# and Python tools for artists and designers, and worked on shaders and visual effects in Frostbite, Houdini and Maya.</p>
+      <ul aria-label="Games I worked on"><li>Battlefield V</li><li>Star Wars Battlefront II</li><li>Star Wars Battlefront</li><li>Need for Speed (2015)</li><li>Battlefield Hardline</li><li>FIFA</li></ul>
+      <ul class="facts"><li><a href="https://patrickreececv.wordpress.com/2019/03/21/my-job-at-criterion-games/">A write-up of my work at Criterion Games</a>.</li><li>BA (Hons) Computer Visualisation and Animation, First Class, Bournemouth University, 2014.</li></ul>
     </div>
   </section>
 
-  <section id="studies">
-    <article class="case" id="platform">
-      <p class="tag">Data platform · 2026</p>
-      <h2 id="platform-title">An inherited analytics platform, taken to production</h2>
-      <p class="stand">I took over Frameplay's part-built analytics platform from its original author and shipped it across dev, test and prod.</p>
-      <h3>The situation</h3>
-      <p>The platform was part-built when I took it over: SQLMesh models on Athena and Iceberg, a Rust job scheduler on ECS Fargate, and Terraform. It had 45 SQLMesh models when I took it over and has 52 now. It had not yet been deployed to production.</p>
-      <h3>Why it was hard</h3>
-      <ul class="did">
-        <li>Dev, test and prod shared one data catalogue, and table names did not carry the environment. The same code deployed to two environments claimed the same physical tables.</li>
-        <li>SQLMesh kept its record of what had been built in a file that only one process could write.</li>
-        <li>There was no working deploy pipeline, so deploys were done by hand.</li>
-      </ul>
-      <h3>What I chose, and why</h3>
-      <ul class="did">
-        <li>State in Postgres, not a lock around the file. A lock would have kept an unsupported state store and added machinery around it. Postgres is a supported backend that takes more than one writer.</li>
-        <li>A paused scheduler during deploys. The file lock had also been the only thing stopping a scheduled run and a deploy from writing the same interval twice, so the deploy now pauses the scheduler around every task that writes state.</li>
-        <li>One branch per environment, which matched how the company's other repositories deploy.</li>
-        <li>A gate in front of prod. With a branch per environment, a push straight to the prod branch would deploy prod, and an approval step only asks whether someone meant it. The gate checks that the commit has already been through test.</li>
-      </ul>
-      <h3>What I did</h3>
-      <ul class="did">
-        <li>Stood up separate dev, test and prod environments, each with its own schemas, write scope and warehouse prefix.</li>
-        <li>Moved SQLMesh state from a single-writer DuckDB file on a network disk to Postgres.</li>
-        <li>Built the deploy pipeline: one branch per environment, and prod only accepts commits already promoted through test.</li>
-        <li>Ported finance and billing datasets into versioned models with decimal money columns, uniqueness audits and a monthly reconciliation.</li>
-        <li>Hardened the Rust scheduler, which runs over 40 production jobs: repaired six alarms, added a dispatch canary, and made a timed-out SQL job stop fully before the next one starts.</li>
-      </ul>
-      <h3>How it works</h3>
-      <figure class="diagram" data-diagram="promote"><figcaption>How a change reaches production. A commit that skips test is turned away at the gate.</figcaption></figure>
-      <h3>What the first promotion showed</h3>
-      <p>The first promotion to test failed on a permission error. It showed that a dev view and a test view were reading the same physical table. I gave each environment its own schema prefix and made that a condition of the production deploy. The check at the end found 44 views per environment, each reading only its own tables.</p>
-      <h3>Result</h3>
-      <p>Before the first production deploy I planned every stack by hand, read-only. The test environment had already been deployed from an empty store, and its timings went into the runbook for prod. I ran that first deploy in October 2026. By November the work came to about 160 merged pull requests. The largest model I inherited now adds about 1.1 billion rows a day in production.</p>
-      <h3>Built with</h3>
-      <ul class="chips stack"><li>SQLMesh</li><li>Athena</li><li>Iceberg</li><li>Rust</li><li>ECS Fargate</li><li>Postgres</li><li>Terraform</li><li>CircleCI</li></ul>
-    </article>
-
-    <article class="case" id="numbers">
-      <p class="tag">Data correctness · 2026</p>
-      <h2 id="numbers-title">Making a green status mean the numbers are right</h2>
-      <p class="stand">I mapped Frameplay's datasets and what feeds and reads them, then proposed and ran a project to make a job's status show whether its output is right. By November 2026, 65 tickets were done.</p>
-      <h3>The situation</h3>
-      <p>A job could finish with a success status and still have produced no data, stale data or wrong data. The status only showed that the job had run. Before proposing changes, I recorded what the platform contained: the datasets, the pipelines that feed them and what reads them.</p>
-      <figure class="diagram" data-diagram="status"><figcaption>An illustration. Five runs report success. Where a report never arrived nothing ran, so there is no status at all, which looks the same as no problem. The checks compare each status with what the run produced, and a run that could not be checked is not counted as healthy.</figcaption></figure>
-      <h3>Why it was hard</h3>
-      <ul class="did">
-        <li>A green tick says one thing: the job did not throw an error. A job that succeeds on empty input also refreshes the "last updated" signal, so it produces evidence that everything is fine.</li>
-        <li>Some tables are copies of a production database. Every ten minutes each copy was deleted and rewritten in place, while it was being read. A query that landed in the gap got an error, or zero rows and a success status.</li>
-        <li>Queries arrived almost continuously, so there was no quiet moment to rewrite a table in.</li>
-      </ul>
-      <h3>What I chose, and why</h3>
-      <ul class="did">
-        <li>A catalogue that admits what it does not know. Each fact cites saved evidence and is labelled measured, declared, derived or unknown. A confidently wrong catalogue is worse than none, because people will trust it.</li>
-        <li>Checks that never let "could not check" count as "healthy". Each one looks for evidence a job's own status cannot give: whether the source had rows, how fresh the output is, whether a report arrived.</li>
-        <li>Retries alone were not the fix. A retry turns the status green without removing the fault.</li>
-        <li>Each changed load is written to a new folder, and readers are moved to it in one step. I dropped three earlier designs, each for a specific flaw. One let storage delete any copy that had not been refreshed recently, including the copy in use: if the publisher had stopped for long enough, every table would have emptied, and queries would still have reported success.</li>
-        <li>Moving the tables to a different table format, Iceberg, is probably the right long-term answer. I kept it as a separate decision.</li>
-        <li>I switched the state store from DuckDB to PostgreSQL so multiple writes could run at once, and made plans refuse bad values before any CI time or data was wasted.</li>
-      </ul>
-      <h3>What I did</h3>
-      <p><strong>Know what exists</strong></p>
-      <ul class="did">
-        <li>Built a catalogue of 196 datasets, the 33 pipelines that feed them, and 91 readers: QuickSight data sets, dashboards and an analysis, Tableau workbooks, backend services and reporting pages in Frameplay's own web app. The platform runs about 90,000 production Athena queries a month. The catalogue holds 713 recorded facts, and about 500 of them were measured directly from saved observations.</li>
-        <li>Wrote a data dictionary covering 203 production objects, and the runbooks the platform is now operated from.</li>
-      </ul>
-      <p><strong>Catch what fails quietly</strong></p>
-      <ul class="did">
-        <li>Designed checks for jobs that succeed without producing data: empty sources, stale outputs, late reports and missing exchange rates. Seven run on a schedule in production.</li>
-        <li>Changed the older data jobs so that a failure the code had caught still ends the run as failed, and sends one alert. A test that fires the alert check 15 times at once for the same failure publishes exactly one alert.</li>
-        <li>Added an hourly check on one data feed for fields the source has removed. In its first real event it named the removed field 15 minutes after the first failed run.</li>
-      </ul>
-      <p><strong>Fix what was wrong</strong></p>
-      <ul class="did">
-        <li>Shipped a publisher that swaps each copied database table in one step, so analysts never read a half-written table. It publishes 64 of the 70 copied tables and holds the other 6 back on purpose.</li>
-        <li>Corrected the models behind finance and partner reporting. Each fix came with unit tests that fail on the old logic.</li>
-        <li>Rebuilt six weeks of ad-request data in stages: 495.5 million rows across 1,039 hours, with identical row counts and record IDs before and after.</li>
-      </ul>
-      <h3>How it works</h3>
-      <figure class="diagram" data-diagram="estate"><figcaption>An illustration, not the real catalogue. It traces what feeds each dataset and what reads it. About 500 of its 713 facts were measured directly from saved observations.</figcaption></figure>
-      <figure class="diagram" data-diagram="publish"><figcaption>How a table is published. A full copy is written and verified beside the old one, then readers are switched to it in one step.</figcaption></figure>
-      <h3>Result</h3>
-      <p>65 tickets were complete by November 2026. In the three days after the publisher went live, none of 36,630 queries hit the old read errors. Since late October it has run over 2,700 cycles and 10,700 table swaps in production with no failed swap. Ad operations built Tableau dashboards on a trusted Bronze/Silver/Gold foundation, billing data jobs are in one place, and unwanted messages are no longer sent.</p>
-      <h3>Built with</h3>
-      <ul class="chips stack"><li>Athena</li><li>Glue</li><li>Iceberg</li><li>Lambda</li><li>DMS</li><li>Step Functions</li><li>Go</li><li>Python</li><li>Datadog</li></ul>
-    </article>
-
-    <article class="case" id="alerting">
-      <p class="tag">Infrastructure · 2026</p>
-      <h2 id="alerting-title">Alerting and access, managed as code</h2>
-      <p class="stand">Frameplay's Datadog monitors and CI pipeline permissions written as code, plus new scaling rules for the impression tracker.</p>
-      <h3>The situation</h3>
-      <p>Monitors were applied by hand and the CI config for monitor changes was disabled. Error alerts based on percentages were unreliable on services with little traffic, and one monitor fired on errors it should have ignored.</p>
-      <h3>Why it was hard</h3>
-      <ul class="did">
-        <li>Most environments are nearly idle, so the share of failing requests swings on a handful of them. On an idle load balancer, two bad requests can read as a 50% error rate.</li>
-        <li>The tracker's autoscaling reacted over minutes to traffic that could jump within one.</li>
-      </ul>
-      <h3>What I chose, and why</h3>
-      <ul class="did">
-        <li>Counts on quiet services and percentages on busy ones. A count of errors per 15 minutes means the same thing at any traffic level. On the busy production exchange a count would only restate the day's traffic, so it keeps percentages.</li>
-        <li>Thresholds from measured traffic. A threshold at the 99th percentile would have notified 5 to 13 times in 14 days, almost all of it scanner traffic. The level I chose would have notified none.</li>
-        <li>A soak before switching. A new monitor runs in production beside the old one, recording what it would have done and notifying nobody.</li>
-        <li>A pipeline that plans and never applies. The stacks had only ever been applied by hand, so the first plans needed reading before anything was allowed to act on them.</li>
-        <li>Two roles for CI. The deploy role can write to every environment, so only the three deploy branches may use it. Any branch can use the plan role, so it has no write actions.</li>
-        <li>Step scaling on a one-minute alarm. The built-in policies waited for three one-minute readings above target and then added tasks gradually.</li>
-      </ul>
-      <h3>What I did</h3>
-      <ul class="did">
-        <li>Became the main contributor to the Datadog monitors-as-code repository and replaced its disabled CI config with a plan-only pipeline covering every stack.</li>
-        <li>Added count-based load balancer error monitors across four services where percentage alerts were unreliable, with thresholds sized from 14 days of measured traffic.</li>
-        <li>Corrected 18 Fargate memory monitors across five services through the shared module.</li>
-        <li>Wrote the IAM permissions for CI pipelines across six repositories. The analytics deploy role is restricted to its three deploy branches, and feature branches get a read-only plan role.</li>
-        <li>With a colleague, diagnosed slow scale-out on the impression tracker, then implemented one-minute step scaling and wrote the capacity runbook.</li>
-        <li>Switched 14 Firehose streams to GZIP Parquet. Files came out 25 to 53% smaller on most streams.</li>
-      </ul>
-      <h3>How it works</h3>
-      <figure class="diagram" data-diagram="roles"><figcaption>Which role the analytics pipeline gets depends on its branch. A feature branch can only preview a change. Only the three deploy branches can apply one.</figcaption></figure>
-      <p>The replacement exchange monitor fires only when two things are true for the same partner: the failure rate is over its threshold, and the request volume is over a minimum.</p>
-      <h3>Result</h3>
-      <p>In a 70-hour production soak the old exchange monitor fired 22 times and its replacement none. All 22 were one error class that the new monitor excludes by design.</p>
-      <h3>Built with</h3>
-      <ul class="chips stack"><li>Datadog</li><li>Terraform</li><li>OpenTofu</li><li>IAM</li><li>CircleCI</li><li>ECS Fargate</li><li>Firehose</li></ul>
-    </article>
-
-    <article class="case" id="native">
-      <p class="tag">Native SDK · 2023 to 2026</p>
-      <h2 id="native-title">One native SDK core, five platforms, one engineer</h2>
-      <p class="stand">The C++ core behind Frameplay's Unity and Unreal plugins, and my work on its unreleased 8.0 line.</p>
-      <h3>The situation</h3>
-      <p>The shared core is C++ with a flat C interface that the Unity and Unreal plugins call. I was its only engineer in 2025 and 2026. The released SDKs were sending 20 to 40 million ad requests a day through mid-2026.</p>
-      <h3>Why it was hard</h3>
-      <ul class="did">
-        <li>One C++ core has to build for 13 targets across Windows, macOS, Linux, iOS and Android.</li>
-        <li>It is called from C# in Unity and C++ in Unreal, and it reaches Kotlin on Android and Objective-C on iOS. Each of those languages represents an empty value differently.</li>
-        <li>No network call may happen before the player's consent is known.</li>
-      </ul>
-      <h3>What I chose, and why</h3>
-      <ul class="did">
-        <li>One Zig build file in place of CMake, vcpkg and PowerShell. It builds everything with one command and cross-compiles without toolchain files or a choice of generator. Gradle and Xcode only package the results.</li>
-        <li>Each platform's own HTTP stack in place of a third-party wrapper, so the SDK carries no HTTP dependency of its own.</li>
-        <li>On Android, HttpURLConnection and not OkHttp. It adds no new dependency, so it cannot clash with a version of OkHttp already inside a publisher's game.</li>
-        <li>Consent starts as unknown. The core holds back start-up, network calls and advertising-ID access until the engine reports that consent was granted or denied.</li>
-      </ul>
-      <h3>What I did</h3>
-      <ul class="did">
-        <li>Replaced CMake, vcpkg and PowerShell with a single Zig build that cross-compiles the SDK and its dependencies for every platform from one macOS host.</li>
-        <li>Replaced a third-party HTTP wrapper with platform-native backends: NSURLSession, WinHTTP, libcurl and an Android bridge written in Kotlin.</li>
-        <li>Added a consent state API that holds back network calls and advertising-ID access until consent is resolved.</li>
-        <li>Added libFuzzer harnesses, sanitiser lanes, and iOS and Android device tests.</li>
-        <li>Rebuilt CI on CircleCI in place of Jenkins, with platform fan-out, build caching and short-lived credentials.</li>
-        <li>Made the SDK compatible with Android 16 KB page sizes and delivered updated packages to publishers in October 2025, ahead of the Google Play deadline.</li>
-      </ul>
-      <h3>How it works</h3>
-      <figure class="diagram" data-diagram="layers"><figcaption>The engine plugins call one C++ core through a flat C interface. The core passes each network request to the native networking code for that platform.</figcaption></figure>
-      <h3>Result</h3>
-      <p>I prepared the 8.0 line in 2026, directing AI-assisted development. Its changelog lists 4 breaking changes and 11 features across Windows, macOS, Linux, iOS and Android. It had not been released when the SDK work stopped. As of November 2026, Unity 3.8.2 on native 7.0.x carries 90% of SDK sessions.</p>
-      <h3>Built with</h3>
-      <ul class="chips stack"><li>C++</li><li>Zig</li><li>Kotlin</li><li>Objective-C++</li><li>GoogleTest</li><li>libFuzzer</li><li>CircleCI</li></ul>
-    </article>
-
-    <article class="case" id="webview">
-      <p class="tag">Unity and native SDK · 2023 to 2024</p>
-      <h2 id="webview-title">Running a buyer's tracking scripts inside someone else's game</h2>
-      <p class="stand">A hidden WebView runs the tracking markup that programmatic buyers send with a bid. I wrote the C++ core side and the Unity glue, and later ported the Android side into the shared native core.</p>
-      <h3>The situation</h3>
-      <p>A programmatic buyer answers a bid with ad markup: a piece of HTML and JavaScript, part of the OpenRTB standard, that carries the buyer's own tracking. Frameplay's SDK drew ads as images on surfaces inside a game and had no browser to run that markup in. A planning page from August 2023 records that this had caused roadblocks with potential demand partners. The aim was that a buyer should not have to change its bid response to work with Frameplay.</p>
-      <h3>Why it was hard</h3>
-      <ul class="did">
-        <li>The page is never shown. The ad still reaches the game as an image, and the WebView exists only so the buyer's scripts run on the device. That leaves the SDK with no reliable way to tell whether a page worked.</li>
-        <li>An Android WebView may only be touched on the app's UI thread, and the SDK is called from the game's thread. Code that checks the WebView on one thread and uses it later on the other can find it gone in between.</li>
-        <li>A Java callback object can outlive the C++ object it points to, and the handle C++ uses to call Java is only valid inside one call on one thread.</li>
-        <li>Some devices cannot create a WebView at all.</li>
-        <li>It runs inside someone else's game, so its cost had to be measured in a running game.</li>
-      </ul>
-      <h3>What I chose, and why</h3>
-      <ul class="did">
-        <li>One WebView for the whole session, with the pages queued, and not one WebView per ad. This was the team's design.</li>
-        <li>The queue and its timer live in the shared C++ core. They replaced a queue that had been inside the Unity plugin's Android code.</li>
-        <li>Each page is held open for a fixed time set by the server, whatever the WebView's load callbacks say, because the SDK cannot reliably tell whether a server-provided page worked. The SDK does not retry.</li>
-        <li>Markup runs even when the response carries no ad, so scripts such as invalid-traffic checks can run without an ad on screen.</li>
-        <li>An "unsupported" state. Creating the WebView is wrapped so that a failure sets a state the rest of the SDK checks, and the SDK tells the ad server at the start of a session whether the device can run HTML.</li>
-        <li>One Android archive for the native version. It holds both the compiled C++ libraries and the Java classes that call each other. In Unity 3.8.1 it also replaced four plugin folders, one per CPU architecture, with one file.</li>
-      </ul>
-      <h3>What I did</h3>
-      <ul class="did">
-        <li>Wrote the C++ core side in November 2023: reading the markup from the ad response, a queue of text commands to the engine, running markup when no ad is returned, and the timed queue.</li>
-        <li>Connected the core to the Unity plugin's WebView, which a colleague had written, and hardened it: the page's console messages go to the SDK log, each page reports success or failure once, and a device that cannot create a WebView is marked unsupported.</li>
-        <li>Wrote an end-to-end test that proves the JavaScript ran. The test page posts a freshly generated random value to a small web app, and the test then checks that the value arrived.</li>
-        <li>Profiled it in a running game on my own Android phone. Loading production markup used about 187 ms of CPU time on one background thread over about two seconds, 133 ms of it verifying server certificates.</li>
-        <li>In 2024, ported the Android WebView into the shared native core: a bridge between C++ and Java, the Java packaged in an Android archive, and tests that run on a device. It is listed in native 7.0.0 (October 2024) with five related fixes.</li>
-      </ul>
-      <h3>How it works</h3>
-      <figure class="diagram" data-diagram="markup"><figcaption>An illustration. The ad reaches the game as an image, as before. Its markup waits in a queue in the core, then runs in a hidden WebView on the UI thread, where the buyer's scripts call the buyer's servers.</figcaption></figure>
-      <ol class="did">
-        <li>At start-up the plugin creates one hidden, full-screen WebView on the phone's UI thread and waits up to 5 seconds for it to be ready. The SDK then tells the ad server whether this device can run HTML.</li>
-        <li>An ad response can carry the buyer's markup, wrapped in a minimal HTML page, with how long to keep the page open.</li>
-        <li>The core downloads the image and shows it on the in-game surface as before. When the image has loaded, the core puts the page in a first-in, first-out queue.</li>
-        <li>A timer thread in the core releases one page per hold interval, so only one page is open at a time.</li>
-        <li>On the engine's next update the Unity plugin picks the page up and passes it to its Java code, which posts the load to the UI thread.</li>
-        <li>The hidden WebView runs the buyer's scripts, which call the buyer's servers from the device. Nothing from the page is drawn. The plugin reports the page's success or failure back to the core.</li>
-      </ol>
-      <p>On iOS the equivalent is a hidden WKWebView, which colleagues wrote.</p>
-      <h3>One crash</h3>
-      <p>On 6 June 2024 a publisher reported a frequent Android crash that was blocking the global rollout of its game. A colleague could not reproduce it. The WebView plugin checked that its WebView existed on the calling thread, then used it later on the UI thread without checking again. I had fixed the same race in the page-load path in April, and the same pattern was still in three other methods. I added the missing checks, five lines in one Java file, and committed the fix about 50 minutes after the ticket was opened. It went out in Unity 3.7.2 the next day. Two weeks later the publisher confirmed the crashes had stopped.</p>
-      <h3>Result</h3>
-      <p>The first end-to-end test to succeed, in November 2023 on Unity on Android, made impressions appear in the buyer's own reporting. Experimental support went out in Unity 3.5.2 (December 2023), and the work was closed in April 2024 as rolled out and passing end-to-end tests. It increased ad inventory by over 2,000 times. The native Android version is in native 7.0.0, and publishers' games kept running markup through the Unity plugin's WebView.</p>
-      <h3>Built with</h3>
-      <ul class="chips stack"><li>C++</li><li>C#</li><li>Java</li><li>JNI</li><li>Android WebView</li><li>Unity</li><li>GoogleTest</li></ul>
-    </article>
-
-    <article class="case" id="viewability">
-      <p class="tag">Unity SDK · 2019 to 2020</p>
-      <h2 id="viewability-title">Measuring whether a player can see an ad</h2>
-      <p class="stand">GPU pixel sampling replaced CPU raycasts for viewability measurement in Frameplay's Unity plugin.</p>
-      <h3>The situation</h3>
-      <p>An in-game ad only counts if the player could see it. Frameplay's Unity plugin used to measure that with CPU raycasts: up to 120 for one ad, and fewer for each ad as more came on screen. A ray can only hit a physics collider, which is usually a simpler shape than the object the player sees.</p>
-      <h3>Why it was hard</h3>
-      <ul class="did">
-        <li>The measurement has to work on the frame as the player sees it, after the game has applied its own lighting, fog and colour correction. A darker or washed-out ad still has to count as visible.</li>
-        <li>There is no general way to take a game's lighting back out of a rendered image so that it can be compared with the original.</li>
-        <li>It had to be cheap on the GPU, and compute shaders were ruled out because not enough devices supported them.</li>
-      </ul>
-      <h3>What I chose, and why</h3>
-      <ul class="did">
-        <li>I wrote up nine shader approaches, from comparing colours to comparing edges, and tried machine learning as well. The learned models reached between 75 and 85% accuracy.</li>
-        <li>I scored each approach on 14 artificial test scenes where the true visibility was known to be 0%, 50% or 100%, under different lighting and with different objects in the way.</li>
-        <li>Comparing colours failed in a telling way. With a wall in front of an ad, the colour-based version adjusted the wall's lighting until it resembled the ad, and reported the ad as 75% visible.</li>
-        <li>Comparing the direction of edges won. Lighting changes how strong an edge is, but not which way it runs. It took accuracy in my test scenes from around 80% to around 90%.</li>
-      </ul>
-      <h3>What I did</h3>
-      <ul class="did">
-        <li>Designed and built GPU pixel sampling in 2020, taking up to 1,024 samples per ad.</li>
-        <li>Documented nine candidate approaches and built an accuracy test suite that compared each against a ground-truth mask.</li>
-        <li>Profiled the chosen approach on Windows, WebGL, macOS, iOS and Android.</li>
-        <li>Before that, moved the visibility checks onto Unity Jobs and Burst. On a low-end Android device with 20 ad spaces, median ray-setup time fell from about 1.3 ms to 0.5 ms.</li>
-      </ul>
-      <h3>How it works</h3>
-    <figure class="diagram sampling">
-      <canvas width="720" height="310" role="img" aria-label="The same ad twice, partly covered by a star-shaped object. On the left, rays test a circular collider around the object. On the right, GPU samples test the star as drawn."></canvas>
-      <div class="stats"><div>Ground truth<b data-s="0">-</b>what the player sees</div><div>GPU sampling<b data-s="1">-</b><span data-d="1">1,024 samples</span></div><div>Raycasts<b data-s="2">-</b><span data-d="2">120 rays</span></div></div>
-      <figcaption>An illustration of the idea, not the SDK's code. Move your pointer over either ad to place the object.</figcaption>
-    </figure>
-      <p>The diagram shows the idea. The shipped version did this for up to four ads in one pass:</p>
-      <ol class="did">
-        <li>After the frame is drawn, copy the screen to a texture.</li>
-        <li>Read each ad's area from that copy and straighten it into a 64 by 64 greyscale square. Parts of the ad outside the camera's view count as blocked.</li>
-        <li>Draw the original ad into a matching square, the way the screen would have sampled it.</li>
-        <li>For both squares, work out the direction in which brightness changes at each pixel.</li>
-        <li>At 32 by 32, compare the two sets of directions. Only pixels where the original ad has real detail are counted, which is why 1,024 is the upper limit.</li>
-        <li>Reduce that to one value per ad and read it back to the CPU without holding up the frame.</li>
-      </ol>
-      <p>An earlier, colour-based version of pixel sampling is described in public, in the Figure 8 section of a patent application Frameplay filed in 2020: <a href="https://patents.google.com/patent/US20220126206A1/en">US20220126206A1</a>. The application is for a different invention and I am not one of its named inventors.</p>
-      <h3>Result</h3>
-      <p>GPU sampling reads the rendered pixels, so it follows the outline of whatever is drawn in front of the ad. Move the object across either ad above and compare both estimates with the ground truth.</p>
-      <h3>Built with</h3>
-      <ul class="chips stack"><li>Unity</li><li>HLSL</li><li>Render textures</li><li>Async GPU readback</li><li>Jobs and Burst</li></ul>
-    </article>
-
-    <article class="case" id="textures">
-      <p class="tag">Unity SDK · 2020</p>
-      <h2 id="textures-title">Loading ad textures without a frame hitch</h2>
-      <p class="stand">Chunked GPU upload, a native image decoder per platform and a web worker on WebGL, in Frameplay's Unity plugin.</p>
-      <h3>The situation</h3>
-      <p>Frameplay's Unity plugin downloads ad images while the game is running. Unity's built-in image loading sends a whole image to the GPU in one step, and a large ad could stall the game for more than 100 ms.</p>
-      <h3>Why it was hard</h3>
-      <ul class="did">
-        <li>Uploading an image in pieces needs its decoded pixels, and Unity does not expose its own image decoder. A separate decoder had to be built for every platform.</li>
-        <li>A browser cannot run that native decoder on a background thread, so WebGL needed a different design.</li>
-      </ul>
-      <h3>What I chose, and why</h3>
-      <ul class="did">
-        <li>A native decoder (stb_image, a public-domain C library) on a background thread, with the upload split into chunks, on Windows, macOS, Android and iOS.</li>
-        <li>Unity's own loader stays as the fallback on platforms without the native decoder.</li>
-        <li>On WebGL, a web worker. It was the only way to get the decoding onto a separate thread.</li>
-        <li>Each ad is drawn into a mipmapped render texture, capped at 2048 pixels in a 16-bit colour format. The mipmaps stopped ads flickering at a distance, and the cap and the format kept memory down.</li>
-      </ul>
-      <h3>What I did</h3>
-      <ul class="did">
-        <li>Built ad texture loading that avoids frame hitches: chunked GPU upload, a native image decoder compiled per platform, and a WebGL path that decodes in a web worker.</li>
-        <li>Added a pixel-difference test for the chunked path, which found bugs in the first version of the chunking.</li>
-        <li>Rewrote the WebGL path three times in three days, until it was fast enough and had no memory problems.</li>
-      </ul>
-      <h3>How it works</h3>
-      <figure class="diagram" data-diagram="chunks"><figcaption>An illustration. The decoded image goes to the GPU one chunk per frame, so no single frame carries the whole upload.</figcaption></figure>
-      <ol class="did">
-        <li>Download the compressed image.</li>
-        <li>Decode it to raw pixels on a background thread.</li>
-        <li>Copy one 512 by 512 chunk into a small texture that is reused for every chunk.</li>
-        <li>Draw that chunk into its place in the ad's render texture, then wait a frame. Repeat until the image is complete.</li>
-        <li>Keep showing the previous ad until the new one is ready, then switch.</li>
-      </ol>
-      <p>On WebGL a worker downloads and decodes the image, cuts it into chunks and hands each one to the main thread as a small PNG, which the browser decodes without blocking the page.</p>
-      <h3>Result</h3>
-      <p>Drawing each ad into a mipmapped render texture, capped at 2048 pixels in a 16-bit colour format, cut Android texture memory from about 600 MB to 174 MB in a worst-case test scene. The same test recorded shorter render times, close up and far away.</p>
-      <h3>Built with</h3>
-      <ul class="chips stack"><li>Unity</li><li>C#</li><li>C</li><li>stb_image</li><li>WebGL</li><li>Web workers</li><li>Render textures</li></ul>
-    </article>
-
-    <article class="case" id="unityv3">
-      <p class="tag">Unity SDK · 2022 to 2023</p>
-      <h2 id="unityv3-title">Moving a shipped Unity plugin onto a shared native core</h2>
-      <p class="stand">Version 3 of Frameplay's ad SDK plugin for Unity moved it onto the shared C++ core. I wrote the upgrader that brings version 2 projects across.</p>
-      <h3>The situation</h3>
-      <p>Frameplay's Unity plugin is the ad SDK that game developers add to their Unity projects. Version 3 moved it onto the shared native core. Projects built on version 2 needed converting. The SDKs served 70 billion in-game ad requests in 2022, their peak year.</p>
-      <h3>Why it was hard</h3>
-      <ul class="did">
-        <li>Version 2 shipped its components inside a compiled library. Every scene and prefab in a game pointed at them by that library's file ID and a number for each class.</li>
-        <li>Version 3 ships the components as source scripts, with new IDs and a renamed ad space class. After a developer imports it, every ad space in their project shows as a missing script and Unity can no longer read its settings.</li>
-        <li>Each project's copy of the old library has its own ID, so the upgrader has to work out what it was.</li>
-        <li>Unity does not let code set the event hooks that a developer saved in the editor.</li>
-      </ul>
-      <h3>What I chose, and why</h3>
-      <ul class="did">
-        <li>An upgrade the developer starts from a menu, with a few documented manual steps around it.</li>
-        <li>Work on the project files as text. Once version 3 is imported Unity cannot read the old components, so the upgrader reads and rewrites the scene and prefab files itself.</li>
-        <li>Find each ad space again by its position. Nothing else identifies an ad space on both sides of the swap, so the upgrader records where each one sits in the world before the change and matches on that afterwards.</li>
-        <li>Rename saved events in the file before Unity loads it, because Unity will not let code set them afterwards.</li>
-        <li>Stop on an error and keep a record. The later stages do not run, and the developer restores their backup and sends the saved record to support.</li>
-      </ul>
-      <h3>What I did</h3>
-      <ul class="did">
-        <li>Was a main contributor to version 3 of the plugin, released in August 2023.</li>
-        <li>Wrote the editor upgrader that migrates version 2 scenes, ad spaces and prefabs to version 3.</li>
-        <li>Tested the upgrader against six packaged sets of version 2 assets.</li>
-        <li>Wrote the upgrade guide for publishers.</li>
-      </ul>
-      <h3>How it works</h3>
-      <figure class="diagram" data-diagram="upgrade"><figcaption>The editor upgrader reads a version 2 project and converts its scenes, ad spaces and prefabs to version 3.</figcaption></figure>
-      <ol class="did">
-        <li>The developer backs up the project, removes the old SDK and imports version 3.</li>
-        <li>The upgrader scans the project to work out the old library's ID.</li>
-        <li>It reads every scene and prefab as text and swaps the old script references for the new ones.</li>
-        <li>For each ad space it saves the old settings, and works out the world position by rebuilding the object hierarchy.</li>
-        <li>It replaces the old channel and settings assets with the new settings asset.</li>
-        <li>It opens each scene and prefab, finds each ad space by position, applies its settings and saves.</li>
-      </ol>
-      <p>Two cases need the developer. Prefab instances that contain ad spaces have to be unpacked first, and a helper script finds them. An ad space whose activation collider lives in another scene is logged for the developer to fix by hand.</p>
-      <h3>Result</h3>
-      <p>Version 3 of the plugin was released in August 2023 with the upgrader and the upgrade guide.</p>
-      <h3>Built with</h3>
-      <ul class="chips stack"><li>Unity</li><li>C#</li><li>C++</li><li>Editor tooling</li></ul>
-    </article>
-
-    <article class="case" id="smoke">
-      <p class="tag">Unity SDK · 2021 to 2023</p>
-      <h2 id="smoke-title">Nightly tests across more Unity setups than one night can run</h2>
-      <p class="stand">From 2021 to 2023 a set of PowerShell scripts ran the Unity SDK's tests in a different handful of Unity setups each night, and posted a table of passes and failures to Slack each morning. I wrote most of them.</p>
-      <h3>The situation</h3>
-      <p>Frameplay's Unity plugin has to work in whatever project a game developer already has: old and new Unity versions, three render pipelines, several graphics APIs, on desktop and on phones. The tests themselves already existed, written by several engineers. They ran in a hosted cloud build that only executed them on a macOS machine, and in one stage of a Jenkins pipeline a colleague had added a month earlier. Everything else was tested by hand before a release.</p>
-      <h3>Why it was hard</h3>
-      <ul class="did">
-        <li>There are too many setups to run. In mid-2022 the scripts could generate 1,512 combinations on the main Windows build machine alone: 4 Unity versions, 4 test targets, 3 render pipelines, 2 colour spaces, 2 scripting backends, 2 .NET API levels, graphics jobs on or off, and up to 6 graphics APIs.</li>
-        <li>One project does not open cleanly in every Unity version. Each Unity year needs its own package list and settings files, and Unity 2019 and older had to be switched to the old asset import mode to stop endless re-import loops when run without a window.</li>
-        <li>Compiling could fail the first time after a change of Unity version or render pipeline.</li>
-        <li>Unity can hang on a build machine without saying so.</li>
-        <li>On phones in a cloud device lab, and on console dev kits, Unity's normal results file could not be fetched.</li>
-        <li>The tests shared a build machine with the per-commit pipeline, and running both at once caused collisions.</li>
-      </ul>
-      <h3>What I chose, and why</h3>
-      <ul class="did">
-        <li>A random handful each night, not the full set. I accepted that a given platform might not be picked on a given night.</li>
-        <li>Picks that differ from each other. For each slot the script draws five candidates at random and keeps the one whose settings differ most from those already picked. The picker keeps no record of what earlier nights covered.</li>
-        <li>A fixed baseline first. Random picks can miss a Unity version, so each run on the development branch began with one plain setup on every Unity version listed for that machine.</li>
-        <li>Unity's own Test Framework, driven from the command line: edit-mode tests, play-mode tests in the editor, and the same play-mode tests built into a player.</li>
-        <li>Runs at night, so that they did not collide with the per-commit pipeline on the same build machine.</li>
-        <li>A cache of projects that were already compiled, to cut compile time. It only worked on Windows, and from June 2022 it was switched on only for Unity 2019.</li>
-      </ul>
-      <h3>What I did</h3>
-      <ul class="did">
-        <li>Built the Unity SDK's command-line test runner and its PowerShell build scripts, and owned the nightly smoke tests across Unity versions, render pipelines, and desktop and mobile targets.</li>
-        <li>Built the first version in about nine weeks in 2021: the runner in May, then the randomised picker, the HTML report, the Slack upload and the nightly scheduler in July.</li>
-        <li>Added a watchdog. It prints the last log line every 10 seconds, stops Unity if it has used no CPU time while compiling, and enforces a time limit on compiling and on each run.</li>
-        <li>Gave every run its own dated folder with the Unity logs, the results and a generated script that runs the same setup again.</li>
-        <li>Extended a colleague's results mechanism so that the tests could also report from console dev kits.</li>
-      </ul>
-      <p>A colleague wrote the scripts that sent phone builds to the cloud device lab.</p>
-      <h3>How it works</h3>
-      <figure class="diagram" data-diagram="sweep"><figcaption>An illustration. Each night the scripts ran one plain setup per Unity version, then about five more chosen to be unlike each other, out of 1,512 on that machine.</figcaption></figure>
-      <ol class="did">
-        <li>On each build machine a PowerShell loop sleeps until a set time. In mid-2022 that was 21:45 Melbourne time.</li>
-        <li>It runs one plain setup on each Unity version.</li>
-        <li>It lists every combination for that machine and picks about five, each chosen to differ from the ones already picked.</li>
-        <li>For each pick it rewrites the project's package files for that Unity year and render pipeline, then starts Unity without a window to set the pipeline, the colour space and a test flag.</li>
-        <li>It starts Unity again with the Test Framework's arguments, to build and run the tests in the editor, in a built player or on a device. The watchdog stops a run that stalls or runs out of time.</li>
-        <li>The logs, the results and the replay script go into that run's folder, and a summary goes to a shared drive.</li>
-        <li>The next morning one machine merges every machine's summaries into an HTML table with the failures highlighted, and posts it to Slack.</li>
-      </ol>
-      <h3>Result</h3>
-      <p>The scripts ran from July 2021 until late 2023. A page I kept in June 2022 lists 14 issues the smoke tests had surfaced. Two were later crossed out, and I rated two of the other twelve as high severity. They included pixel sampling possibly failing on iOS, black shaders on macOS with Unity 2021, and some Android devices lacking GPU read-back support. "Smoke tests all passing" became part of the SDK team's written definition of done. In December 2023 colleagues replaced the scripts with nightly Jenkins pipelines.</p>
-      <h3>Built with</h3>
-      <ul class="chips stack"><li>PowerShell</li><li>Unity</li><li>Unity Test Framework</li><li>C#</li></ul>
-    </article>
-
-    <article class="case" id="agents">
-      <p class="tag">AI-assisted engineering · 2026</p>
-      <h2 id="agents-title">Seven agents, one engineer accountable</h2>
-      <p class="stand">A multi-agent workflow where agents write the code and I authorise every release.</p>
-      <h3>The situation</h3>
-      <p>From October 2026 the data and infrastructure work at Frameplay ran through a multi-agent workflow. Agents produce confident output that nobody has checked, so I set the workflow up around review and a paper trail.</p>
-      <h3>Why it was hard</h3>
-      <ul class="did">
-        <li>One person cannot watch six terminals, and an agent reports with the same confidence whether or not it is right.</li>
-        <li>Agent summaries go stale. A draft written days earlier can be wrong by the time it is used.</li>
-        <li>A green CI run can pass for the wrong reason.</li>
-      </ul>
-      <h3>What I chose, and why</h3>
-      <ul class="did">
-        <li>Workers talk to the controller, not to me. I am not watching continuously, and one message with every pending decision beats six interruptions. The controller numbers each question and sends them in batches, each with a recommendation.</li>
-        <li>The reviewer is never the author. An agent that did not write the change reviews it, read-only, in its own checkout.</li>
-        <li>Reviews test the tests. The reviewer breaks the code on purpose and confirms that the tests fail.</li>
-        <li>Claims are checked against the real query engine. The model tests run on DuckDB, which accepts some comparisons that Athena rejects.</li>
-      </ul>
-      <h3>What I did</h3>
-      <ul class="did">
-        <li>Set up one controller agent and six worker agents on separate workstreams, using an open-source orchestration tool.</li>
-        <li>Set the scope, made the decisions the agents escalated, and authorised every push, merge and production release.</li>
-        <li>Had an agent that did not write the change review each substantial one, read-only, with mutation checks on the tests.</li>
-        <li>Kept a numbered log of decisions and actions, a dated log per ticket, and from November a "How I tested this" section in each pull request.</li>
-      </ul>
-      <h3>How it works</h3>
-      <figure class="diagram" data-diagram="agents"><figcaption>Workers raise questions and I decide. Substantial changes go to a read-only reviewer, and nothing is pushed, merged or released until I authorise it.</figcaption></figure>
-      <h3>One review</h3>
-      <p>On 12 November 2026 a pull request had all nine CI checks green. The reviewer rendered its SQL for Athena and ran one read-only query, which failed. A date column was being compared with a parameter that renders as text. DuckDB converts the text quietly and Athena does not. The review took 16 minutes. A fix, with a guard test that fails on the old code, was ready half an hour after the review was requested.</p>
-      <h3>Result</h3>
-      <p>That review caught a comparison that passed on DuckDB in CI but failed on Athena, before it reached production. Over five weeks the log passed 900 numbered decisions and actions.</p>
-      <h3>Built with</h3>
-      <ul class="chips stack"><li>AI coding agents</li><li>Git worktrees</li><li>Mutation testing</li></ul>
-    </article>
-  </section>
-
-  <section id="skills-section">
-    <h2>Skills</h2>
-    <ul class="chips" id="skills">
-      <li>C++</li><li>C#</li><li>Go</li><li>Python</li><li>Rust</li><li>SQL</li><li>Zig</li>
-      <li>AWS</li><li>Terraform</li><li>Datadog</li><li>CircleCI</li><li>SQLMesh</li><li>Unity</li><li>Unreal Engine</li>
-    </ul>
-  </section>
-
-
-  <section id="previous">
-    <h2>Previous</h2>
-    <p class="intro">Before Frameplay I was a Technical Artist at Electronic Arts / Criterion Games, from July 2014 to July 2018. I built C# and Python tools for artists and designers, and wrote shaders and visual effects, in Frostbite, Houdini and Maya.</p>
-    <ul class="chips" aria-label="Games I worked on">
-      <li>Battlefield V</li><li>Star Wars Battlefront II</li><li>Star Wars Battlefront</li><li>Need for Speed (2015)</li><li>Battlefield Hardline</li><li>FIFA</li>
-    </ul>
-    <ul class="facts">
-      <li>I wrote about that work on my old site: <a href="https://patrickreececv.wordpress.com/2019/03/21/my-job-at-criterion-games/">My job at Criterion Games</a>.</li>
-      <li>BA (Hons) Computer Visualisation and Animation, First Class, Bournemouth University, 2014.</li>
-    </ul>
-  </section>
-
-  <footer id="contact">
-    <h2>Contact</h2>
-    <p><a href="mailto:reecpj@gmail.com">reecpj@gmail.com</a> · Worcester, UK · remote</p>
-    <p><a data-cv-link href="https://patrickreece.co.uk/cv/cv-data-platform.pdf">Download data platform CV (PDF)</a> · Source for this site <a href="https://github.com/patrickreece2/patrickreece-site">github.com/patrickreece2/patrickreece-site</a></p>
+  <footer class="site-footer" id="contact">
+    <div><p class="eyebrow">Contact</p><h2>Let’s talk engineering.</h2><p>Worcester, UK</p><p><a href="mailto:reecpj@gmail.com">reecpj@gmail.com</a></p></div>
+    <div class="footer-links"><a href="https://patrickreece.co.uk/cv/cv-data-platform.pdf">Data platform CV ↗</a><a href="https://patrickreece.co.uk/cv/cv-platform-infrastructure.pdf">Platform & infrastructure CV ↗</a><a href="https://patrickreece.co.uk/cv/cv-sdk-native.pdf">SDK & native CV ↗</a><a href="https://github.com/patrickreece2/patrickreece-site">Source code ↗</a></div>
   </footer>
 </main>
-
-<dialog id="win">
-  <div class="win-bar"><span id="win-path"></span><button id="win-close">Close ✕</button></div>
-  <div class="win-body" id="win-body"></div>
-</dialog>
-<pre id="err"></pre>
-
 <script>
 (function(){
-  var root=document.documentElement, canvas=document.getElementById('gl');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fail(msg){var e=document.getElementById('err');e.style.display='block';e.textContent+=msg+'\n';}
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(s,el){return (el||document).querySelector(s);}
-  function $$(s,el){return [].slice.call((el||document).querySelectorAll(s));}
-
-  /* Promotion diagram: a good commit goes dev → test → prod; one that skips test is turned back. */
+  function $$(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));}
+    /* Promotion diagram: a good commit goes dev → test → prod; one that skips test is turned back. */
   var PROMOTE_SVG=
     '<svg viewBox="0 0 720 250" role="img" aria-label="Commits move from dev to test to prod. A commit that skips test is rejected at the prod gate.">'+
     '<g fill="rgba(94,230,255,.08)" stroke="rgba(255,255,255,.3)">'+
@@ -929,280 +876,37 @@ svg text.m{fill:#93a9ba}
       '<text class="m" x="360" y="250" text-anchor="middle">A different handful is picked each night. The picker keeps no record of earlier nights.</text>'+
       s+'</svg>';
   })();
-  $$('figure[data-diagram]').forEach(function(f){f.insertAdjacentHTML('afterbegin',DIAGRAMS[f.dataset.diagram]||'');});
 
-  /* Sampling diagram: the same ad twice. Rays test the object's circular collider, GPU samples test the star as drawn,
-     and both are compared with a dense ground truth of the star. Returns a function that stops it. */
-  function sampling(fig){
-    var cv=$('canvas',fig),ctx=cv.getContext('2d'),stacked=fig.clientWidth<560;   // on a narrow screen the two ads sit one above the other
-    var W=cv.width=stacked?360:720,H=cv.height=stacked?600:310,AW=300,AH=200,ads=stacked?[{x:30,y:40},{x:30,y:330}]:[{x:40,y:56},{x:380,y:56}];
-    var R=92,RI=40,A=Math.PI/5,ptr=null,raf=0,t0=performance.now();
-    var out=[0,1,2].map(function(i){return $('[data-s="'+i+'"]',fig);}),d1=$('[data-d="1"]',fig),d2=$('[data-d="2"]',fig);
-    cv.onpointermove=function(e){var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,a=ads[(stacked?y<H/2:x<W/2)?0:1];ptr={x:x-a.x,y:y-a.y};};
+
+  $$('figure[data-diagram]').forEach(function(f){f.insertAdjacentHTML('afterbegin',DIAGRAMS[f.dataset.diagram]||'');});
+  if(reduce)$$('.diagram svg').forEach(function(svg){if(svg.pauseAnimations){svg.setCurrentTime(9.5);svg.pauseAnimations();}});
+  // Keep the interactive comparison local to the viewability case study.
+  var fig=$('#viewability .sampling');
+  if(fig){
+    var cv=$('canvas',fig),ctx=cv.getContext('2d');
+    var W=720,H=310,AW=300,AH=200,ads=[{x:40,y:56},{x:380,y:56}],R=92,RI=40,A=Math.PI/5,ptr=null,raf=0,t0=performance.now();
+    cv.width=W;cv.height=H;
+    cv.onpointermove=function(e){var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,a=ads[x<W/2?0:1];ptr={x:x-a.x,y:y-a.y};};
     cv.onpointerleave=function(){ptr=null;};
-    function inCollider(dx,dy){return dx*dx+dy*dy<R*R;}
-    function inStar(dx,dy){   // fold the angle into half of one point, then compare with the edge between an outer and an inner corner
-      var th=Math.atan2(dy,dx)+Math.PI/2;th=((th%(2*A))+2*A)%(2*A);if(th>A)th=2*A-th;
-      return Math.sqrt(dx*dx+dy*dy)<R*RI*Math.sin(A)/(R*Math.sin(th)+RI*Math.sin(A-th));
-    }
-    function visible(a,o,nx,ny,hit,each){   // percentage of sample points on the ad that the object does not cover
-      var n=0;
-      for(var j=0;j<ny;j++)for(var i=0;i<nx;i++){
-        var x=(i+.5)/nx*AW,y=(j+.5)/ny*AH,v=!hit(x-o.x,y-o.y);
-        if(v)n++; if(each)each(a.x+x,a.y+y,v);
-      }
-      return n/(nx*ny)*100;
-    }
-    function star(a,o){
-      ctx.beginPath();
-      for(var k=0;k<10;k++){var g=-Math.PI/2+k*A,r=k%2?RI:R;ctx.lineTo(a.x+o.x+Math.cos(g)*r,a.y+o.y+Math.sin(g)*r);}
-      ctx.closePath();
-    }
-    function draw(now){
-      var t=reduce?2:(now-t0)/1000;
-      var o=ptr||{x:AW/2+Math.cos(t*.5)*190,y:AH/2+Math.sin(t*.8)*95};
-      ctx.clearRect(0,0,W,H);ctx.font='13px "Chakra Petch",sans-serif';
-      var truth=visible(ads[0],o,200,150,inStar),ray=0,gpu=0;
-      ads.forEach(function(a,i){
-        ctx.save();ctx.beginPath();if(stacked)ctx.rect(0,i*H/2,W,H/2);else ctx.rect(i*W/2,0,W/2,H);ctx.clip();   // keep each object inside its own half
-        ctx.fillStyle='#0c1226';ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.5;
-        ctx.fillRect(a.x,a.y,AW,AH);ctx.strokeRect(a.x,a.y,AW,AH);
-        if(i)gpu=visible(a,o,32,32,inStar,function(x,y,v){ctx.fillStyle=v?'#7fe3a8':'#39425c';ctx.fillRect(x-1.6,y-1.6,3.2,3.2);});
-        else ray=visible(a,o,12,10,inCollider,function(x,y,v){ctx.strokeStyle=v?'#ffd84a':'#6a5a3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,5,0,6.283);ctx.stroke();});
-        star(a,o);ctx.fillStyle='rgba(94,230,255,'+(i?.2:.12)+')';ctx.fill();ctx.strokeStyle='#5ee6ff';ctx.lineWidth=i?2:1;ctx.stroke();
-        if(!i){ctx.beginPath();ctx.arc(a.x+o.x,a.y+o.y,R,0,6.283);ctx.setLineDash([6,5]);ctx.strokeStyle='#ffd84a';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);}
-        ctx.restore();
+    function inCollider(x,y){return x*x+y*y<R*R;}
+    function inStar(x,y){var th=Math.atan2(y,x)+Math.PI/2;th=((th%(2*A))+2*A)%(2*A);if(th>A)th=2*A-th;return Math.sqrt(x*x+y*y)<R*RI*Math.sin(A)/(R*Math.sin(th)+RI*Math.sin(A-th));}
+    function visible(o,nx,ny,hit){var n=0;for(var j=0;j<ny;j++)for(var i=0;i<nx;i++)if(!hit((i+.5)/nx*AW-o.x,(j+.5)/ny*AH-o.y))n++;return n/(nx*ny)*100;}
+    function star(a,o){ctx.beginPath();for(var k=0;k<10;k++){var g=-Math.PI/2+k*A,r=k%2?RI:R;ctx.lineTo(a.x+o.x+Math.cos(g)*r,a.y+o.y+Math.sin(g)*r);}ctx.closePath();}
+    function draw(now){var t=reduce?2:(now-t0)/1000,o=ptr||{x:AW/2+Math.cos(t*.5)*190,y:AH/2+Math.sin(t*.8)*95},truth=visible(o,200,150,inStar),ray=visible(o,12,10,inCollider),gpu=visible(o,32,32,inStar);
+      ctx.clearRect(0,0,W,H);ctx.font='13px system-ui';
+      ads.forEach(function(a,i){ctx.fillStyle='#24352c';ctx.strokeStyle='rgba(255,255,255,.4)';ctx.fillRect(a.x,a.y,AW,AH);ctx.strokeRect(a.x,a.y,AW,AH);
+        for(var j=0;j<(i?32:10);j++)for(var k=0;k<(i?32:12);k++){var x=(k+.5)/(i?32:12)*AW,y=(j+.5)/(i?32:10)*AH,hit=i?inStar:inCollider,v=!hit(x-o.x,y-o.y);ctx.fillStyle=v?(i?'#8bc4a0':'#c9a96a'):'#526057';if(i)ctx.fillRect(a.x+x-1.5,a.y+y-1.5,3,3);else{ctx.beginPath();ctx.arc(a.x+x,a.y+y,3,0,Math.PI*2);ctx.stroke();}}
+        star(a,o);ctx.fillStyle='rgba(115,170,137,.25)';ctx.fill();ctx.strokeStyle='#9dc5a6';ctx.stroke();
+        if(!i){ctx.beginPath();ctx.arc(a.x+o.x,a.y+o.y,R,0,Math.PI*2);ctx.setLineDash([6,5]);ctx.strokeStyle='#d7ad6b';ctx.stroke();ctx.setLineDash([]);}
       });
-      ctx.fillStyle='#c9d2e3';
-      ctx.fillText('CPU: 120 rays against the collider',ads[0].x,ads[0].y-16);
-      ctx.fillText('GPU: 1,024 samples of the drawn pixels',ads[1].x,ads[1].y-16);
-      ctx.fillStyle='#93a9ba';
-      ctx.fillText('dashed circle: the physics collider',ads[0].x,ads[0].y+AH+26);
-      ctx.fillText('star: the object as the player sees it',ads[1].x,ads[1].y+AH+26);
-      out[0].textContent=truth.toFixed(1)+'%';
-      out[1].textContent=gpu.toFixed(1)+'%';d1.textContent='1,024 samples · off by '+Math.abs(gpu-truth).toFixed(1);
-      out[2].textContent=ray.toFixed(1)+'%';d2.textContent='120 rays · off by '+Math.abs(ray-truth).toFixed(1);
+      ctx.fillStyle='#e3e9e2';ctx.fillText('CPU: 120 rays · collider',ads[0].x,ads[0].y-16);ctx.fillText('GPU: 1,024 pixel samples',ads[1].x,ads[1].y-16);
+      var vals=[truth,gpu,ray];vals.forEach(function(v,i){var el=$('[data-s="'+i+'"]',fig);if(el)el.textContent=v.toFixed(1)+'%';});
       raf=requestAnimationFrame(draw);
     }
     raf=requestAnimationFrame(draw);
-    return function(){cancelAnimationFrame(raf);};
+    document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else if(!reduce)raf=requestAnimationFrame(draw);});
   }
-
-  /* ---------- Case study window ----------
-     Each case study is an <article class="case"> in the page. Opening one moves it into the window and puts its id in the
-     address, so it can be linked to and the Back button closes it. */
-  var win=$('#win'), winBody=$('#win-body'), studies=$('#studies'), openId=null, stopDiagram=null;
-  var demoFig=$('#demo .sampling'), stopDemo=null, demoSeen=!('IntersectionObserver' in window);
-  function demo(on){   // the front-page demo only runs while it is on screen and no window is open
-    if(on&&!stopDemo)stopDemo=sampling(demoFig);
-    else if(!on&&stopDemo){stopDemo();stopDemo=null;}
-  }
-  if(demoSeen)demo(true);
-  else new IntersectionObserver(function(es){demoSeen=es[0].isIntersecting;demo(demoSeen&&!win.open);}).observe(demoFig);
-
-  function hold(el){   // reduced motion: hold each diagram on a late frame, where every stage is showing
-    $$('svg',el).forEach(function(v){if(v.pauseAnimations){v.setCurrentTime(9.5);v.pauseAnimations();}});
-  }
-  function shut(){   // put the open study back in the page
-    if(stopDiagram){stopDiagram();stopDiagram=null;}
-    if(openId)studies.appendChild(document.getElementById(openId));
-    openId=null;
-  }
-  function openCase(id,push){
-    var a=id&&document.getElementById(id); if(!a||!a.classList.contains('case'))return false;
-    shut(); openId=id; winBody.appendChild(a);
-    $('#win-path').textContent='case-studies / '+id; win.setAttribute('aria-labelledby',id+'-title');
-    if(!win.open)win.showModal(); winBody.scrollTop=0; demo(false);
-    var s=$('.sampling',a); if(s)stopDiagram=sampling(s);
-    if(reduce)hold(a);
-    if(push)try{history.pushState({study:id},'','#'+id);}catch(e){}
-    return true;
-  }
-  function sync(){   // make the window match the address
-    var id=location.hash.slice(1);
-    if(id!==(openId||'')&&!openCase(id))closeCase();
-  }
-  function closeCase(){   // close the window, put the study back and take its id out of the address
-    var id=openId; if(!id)return;
-    shut(); if(win.open)win.close(); demo(demoSeen);
-    if(location.hash==='#'+id)try{
-      if(history.state&&history.state.study===id)history.back(); else history.replaceState(null,'',location.pathname+location.search);
-    }catch(e){}
-  }
-  document.addEventListener('click',function(e){   // any link to a case study opens it in the window
-    var a=e.target.closest('a[href^="#"]'), id=a&&a.getAttribute('href').slice(1);
-    if(id&&$('#'+id+'.case')){e.preventDefault();openCase(id,true);}
-  });
-  $('#win-close').addEventListener('click',closeCase);
-  win.addEventListener('click',function(e){if(e.target===win)closeCase();});
-  win.addEventListener('cancel',function(e){e.preventDefault();closeCase();});   // the Escape key
-  win.addEventListener('close',closeCase);   // in case the browser closes it some other way
-  addEventListener('popstate',sync); addEventListener('hashchange',sync);
-
-  /* ---------- Background shader ---------- */
-  var FRAG=[
-    '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
-    'uniform vec2 u_res; uniform float u_time,u_scroll,u_sy,u_vel,u_layer[5],u_dim;',
-    'const float CLUSTER=.9;',   // 0 = evenly spread stars, higher = tighter clumps and emptier gaps
-    'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
-    'vec2 hash2(vec2 p){return vec2(hash(p),hash(p+17.17));}',
-    'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
-    ' return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}',
-    'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.02+vec2(17.3,9.1);a*=.5;}return s;}',
-    // Is there a star in this cell? Density follows a slow noise field so stars gather into clusters.
-    'float present(vec2 cid,float scale,float seed,float dens){',
-    ' float cl=noise(cid/scale*2.2+seed*3.7);',
-    ' return step(1.-dens*(1.+CLUSTER*(cl-.5)*2.),hash(cid+seed));}',
-    // Small sharp stars. par = how fast the layer moves against the page (1 = same speed as the content).
-    'float points(vec2 uv,float scale,float par,float seed,float dens,float size,float st){',
-    ' vec2 p=(uv+vec2(seed*7.31,-u_sy*par))*scale;vec2 id=floor(p),f=fract(p);float s=0.;',
-    ' for(int j=-1;j<=1;j++){',
-    '  vec2 o=vec2(0.,float(j)),cid=id+o;',
-    '  if(present(cid,scale,seed,dens)<.5)continue;',
-    '  float h=hash(cid*1.7+seed+.5);',
-    '  vec2 d=f-(o+.15+.7*hash2(cid*1.31+seed));d.y/=st;',
-    '  s+=smoothstep(size*(.5+h),0.,length(d))*(.65+.35*sin(u_time*(1.+3.*h)+h*40.));',
-    ' }',
-    ' return s;}',
-    // A few bright stars with diffraction spikes.
-    'vec3 spiky(vec2 uv){',
-    ' float scale=5.5,seed=11.;vec2 p=(uv+vec2(3.1,-u_sy*.45))*scale;vec2 id=floor(p),f=fract(p);vec3 s=vec3(0.);',
-    ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){',
-    '  vec2 o=vec2(float(i),float(j)),cid=id+o;',
-    '  if(present(cid,scale,seed,.16)<.5)continue;',
-    '  float h=hash(cid*2.3+seed);',
-    '  vec2 d=f-(o+.2+.6*hash2(cid*1.31+seed));',
-    '  float k=.55+.75*h,r=length(d),w=.007;',
-    '  float tw=.8+.2*sin(u_time*(.8+2.*h)+h*30.);',
-    '  float core=smoothstep(.05*k,0.,r)+.012*k/(r+.012);',
-    '  float a=w/(abs(d.x)+w)*smoothstep(.5*k,0.,abs(d.y));',
-    '  float b=w/(abs(d.y)+w)*smoothstep(.28*k,0.,abs(d.x));',   // horizontal spike, shorter than the vertical one
-    '  vec2 e=vec2(d.x+d.y,d.x-d.y)*.7071;',
-    '  float c=w/(abs(e.x)+w)*smoothstep(.22*k,0.,abs(e.y))+w/(abs(e.y)+w)*smoothstep(.22*k,0.,abs(e.x));',
-    '  vec3 tint=mix(vec3(.75,.85,1.),vec3(1.,.9,.78),step(.6,h));',
-    '  s+=(core*smoothstep(.6,.05,r)+(a*a+b*b)*tw+.14*c*c)*tint;',
-    ' }',
-    ' return s;}',
-    // Out-of-focus foreground stars: large, faint, soft-edged discs with a slightly brighter rim.
-    'vec3 bokeh(vec2 uv,float scale,float par,float seed,float dens,float rmin,float rmax,float alpha){',
-    ' vec2 p=(uv+vec2(seed*5.3,-u_sy*par))*scale;vec2 id=floor(p),f=fract(p);vec3 s=vec3(0.);',
-    ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){',
-    '  vec2 o=vec2(float(i),float(j)),cid=id+o;',
-    '  if(present(cid,scale,seed,dens)<.5)continue;',
-    '  float h=hash(cid*1.9+seed);',
-    '  vec2 d=f-(o+.1+.8*hash2(cid*1.31+seed));',
-    '  float r=mix(rmin,rmax,h),dd=length(d);',
-    '  float disc=smoothstep(r,r*.86,dd),rim=smoothstep(r*.5,r*.97,dd);',
-    '  vec3 tint=mix(vec3(1.),.5+.5*cos(6.2832*(h*3.+vec3(0.,.33,.67))),.5);',
-    '  s+=disc*(.55+.45*rim)*tint*alpha*(.6+.4*hash(cid+seed*2.));',
-    ' }',
-    ' return s;}',
-    'void main(){',
-    ' vec2 uv=(gl_FragCoord.xy-.5*u_res)/u_res.y;float v=clamp(abs(u_vel),0.,1.);',
-    ' vec2 q=(uv-vec2(0.,u_sy*.08))*1.3;',
-    ' float n=fbm(q+fbm(q*1.7+u_time*.015)*1.2);',
-    ' float n2=fbm(q*2.1-vec2(u_time*.008,0.)+5.);',
-    ' float n3=fbm(q*.9+11.);',
-    ' vec3 teal=vec3(0.,.5,.62),mag=vec3(.7,.12,.55),ind=vec3(.16,.12,.6),amb=vec3(.9,.5,.15);',
-    ' vec3 hue=mix(mix(ind,teal,smoothstep(.35,.65,n2)),mag,smoothstep(.45,.7,n3+u_scroll*.25-.1));',
-    ' hue=mix(hue,amb,smoothstep(.72,.9,n)*.5);',
-    ' float cloud=smoothstep(.3,.78,n);',
-    ' vec3 col=vec3(.012,.012,.035)+hue*cloud*.4*u_layer[0];',
-    // One soft noise field does two jobs: it thins the dust into uneven patches, and it is drawn again as a faint haze around them.
-    ' vec2 du=uv-vec2(0.,u_sy*.09);float patch=noise(du*9.+3.)*noise(du*23.+8.);',
-    ' float dust=points(uv,85.,.08,5.,.55,.18,1.+v*2.)+points(uv,55.,.1,6.,.4,.16,1.+v*3.);',
-    ' col+=(dust*smoothstep(.04,.4,patch)*.65+patch*.14)*mix(vec3(.8,.85,1.),hue*3.+.12,.85)*(.12+1.5*cloud)*u_layer[1];',
-    ' col+=points(uv,30.,.16,1.,.4,.09,1.+v*6.)*vec3(.82,.9,1.)*.75*u_layer[2];',
-    ' col+=points(uv,15.,.3,2.,.34,.06,1.+v*10.)*vec3(.9,.93,1.)*u_layer[2];',
-    ' col+=spiky(uv)*.9*u_layer[3];',
-    // Four bokeh depths. z runs from 1 (far) to 3 (near): a nearer disc is larger, moves faster against the page and is fainter.
-    ' for(int k=0;k<4;k++){float z=1.+float(k)*.667;',
-    '  col+=bokeh(uv,6./z,.5+.55*z,3.+float(k)*1.7,.14,.22,.34,.2/z)*u_layer[4];}',
-    ' col+=vec3(.2,.35,.9)*v*.12*smoothstep(1.2,0.,length(uv));',
-    ' col*=smoothstep(1.5,.25,length(uv));',
-    ' col*=u_dim;',
-    ' gl_FragColor=vec4(col,1.);}'
-  ].join('\n');
-
-  var gl=canvas.getContext('webgl',{antialias:false,alpha:false}), prog=null, U={};
-  if(!gl){fail('WebGL is not available in this browser, so the background is off.');}
-  else{
-    var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-    var sh=function(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
-      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))fail(gl.getShaderInfoLog(s));return s;};
-    var p=gl.createProgram();
-    gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
-    gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FRAG));
-    gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);
-    if(!gl.getProgramParameter(p,gl.LINK_STATUS))fail(gl.getProgramInfoLog(p));
-    else{prog=p;['u_res','u_time','u_scroll','u_sy','u_vel','u_layer','u_dim'].forEach(function(n){U[n]=gl.getUniformLocation(p,n);});
-      gl.useProgram(p);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);}
-  }
-
-  var mobile=innerWidth<600;
-  var dpr=Math.min(window.devicePixelRatio||1, mobile?1:1.5), dirty=true;
-  function resize(){canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);if(gl)gl.viewport(0,0,canvas.width,canvas.height);dirty=true;}
-  addEventListener('resize',resize);resize();
-
-  /* Background: Dim dust & bokeh only — nebula gas, star dust and soft discs, dimmed and slowed. */
-  var layers=[1,1,0,0,1];
-  var styleRate=.5, styleDim=.5;
-
-  /* Filters: the hero buttons and the skill chips both pick which case studies stand out. One is active at a time. */
-  var GROUPS={AWS:['Athena','Glue','ECS Fargate','Lambda','DMS','Step Functions','IAM','Firehose'],SQL:['SQLMesh','Athena','Postgres']};   // umbrella skills, matched through what a case study was built with
-  var cards=$$('#grid .card'), STACK={}, grid=$('#grid');
-  $$('.case').forEach(function(a){STACK[a.id]=$$('.stack li',a).map(function(li){return li.textContent;});});
-  function caseOf(card){return card.getAttribute('href').slice(1);}
-  function uses(id,skill){return (GROUPS[skill]||[skill]).some(function(s){return STACK[id].indexOf(s)>=0;});}
-  $$('#skills li').forEach(function(li){var s=li.textContent;   // a skill with no case study stays a plain chip
-    if(cards.some(function(c){return uses(caseOf(c),s);}))li.innerHTML='<button data-skill="'+s+'" aria-pressed="false">'+s+'</button>';});
-  var defaultView=$('[data-lens-btn="data"]'), clear=$('#clear'), filters=$$('[data-lens-btn],[data-skill]');
-  function setFilter(b){
-    if(b===clear||b.getAttribute('aria-pressed')==='true')b=defaultView;   // pressing the active filter again clears it
-    var lens=b.dataset.lensBtn, skill=b.dataset.skill, on=b!==defaultView, view=lens?b:defaultView;
-    grid.classList.toggle('filtered',on);
-    cards.forEach(function(el){el.classList.toggle('hit',skill?uses(caseOf(el),skill):el.dataset.lens.split(' ').indexOf(lens)>=0);});
-    filters.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
-    clear.hidden=!on;clear.textContent=b.textContent+' ✕';clear.setAttribute('aria-label','Clear filter: '+b.textContent);
-    $$('[data-for]').forEach(function(s){   // the highlight under the opening follows the kind of role too; a skill filter keeps the general one
-      s.hidden=s.dataset.for.split(' ').indexOf(lens||'data')<0; if(reduce&&!s.hidden)hold(s);});
-    $('#lede').textContent=view.dataset.lede;   // the opening line and the CV follow the kind of role
-    $$('[data-cv-link]').forEach(function(a){a.href='https://patrickreece.co.uk/cv/'+view.dataset.cv+'.pdf';a.textContent='Download '+view.dataset.cvLabel+' (PDF)';});
-    try{var u=new URL(location.href);if(lens&&on)u.searchParams.set('for',lens);else u.searchParams.delete('for');history.replaceState(history.state,'',u);}catch(e){}
-    if(skill)$('#cases').scrollIntoView({behavior:reduce?'auto':'smooth'});   // the chips sit below the grid, so bring the result into view
-  }
-  filters.forEach(function(b){b.addEventListener('click',function(){setFilter(b);});});
-  clear.addEventListener('click',function(){setFilter(clear);});
-
-  var q=new URLSearchParams(location.search);   // ?for=data picks a view, ?case=id opens a window and ?y=1.5 scrolls 1.5 screens down (the last two are for checking renders)
-  var first=q.get('for')&&$('[data-lens-btn="'+q.get('for')+'"]'); setFilter(first||defaultView);
-  if(q.get('y'))scrollTo(0,parseFloat(q.get('y'))*innerHeight);
-  if(!openCase(q.get('case')))sync();
-
-  var last=scrollY, vel=0, start=performance.now();
-  function frame(now){
-    var dy=scrollY-last;last=scrollY;
-    vel+=(Math.max(-1,Math.min(1,dy/60))-vel)*.12;
-    if(reduce)vel=0;
-    if(q.get('v'))vel=parseFloat(q.get('v'));
-    if(prog&&(!win.open||dirty)){
-      dirty=false;
-      var max=root.scrollHeight-innerHeight;
-      gl.uniform2f(U.u_res,canvas.width,canvas.height);
-      gl.uniform1f(U.u_time,reduce?0:(now-start)/1000*styleRate);
-      gl.uniform1f(U.u_scroll,max>0?scrollY/max:0);
-      gl.uniform1f(U.u_sy,q.get('sy')?parseFloat(q.get('sy')):scrollY/innerHeight);
-      gl.uniform1f(U.u_vel,vel);
-      gl.uniform1fv(U.u_layer,layers);
-      gl.uniform1f(U.u_dim,styleDim);
-      gl.drawArrays(gl.TRIANGLES,0,3);
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
 })();
 </script>
-<script defer src="https://cdn.jsdelivr.net/gh/starfederation/datastar@0.8.5/dist/datastar.js"></script>
 </body>
 </html>
