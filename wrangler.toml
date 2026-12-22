@@ -1,3 +1,3 @@
 # Cloudflare Pages project
-type = "pages"
+name = "portfolio-site"
 pages_build_output_dir = "."
